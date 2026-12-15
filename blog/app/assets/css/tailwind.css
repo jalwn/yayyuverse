@@ -1,0 +1,249 @@
+@import "@fontsource-variable/newsreader/index.css";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+@import "@fontsource-variable/geist/index.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-heading: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-display: "Newsreader Variable", Georgia, "Times New Roman", serif;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-control: var(--control);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root,
+.theme-light {
+  --radius: 0.5rem;
+
+  --background: #f2e8e3;
+  --foreground: #2a1e24;
+  --card: #fbf6f2;
+  --card-foreground: #2a1e24;
+  --popover: #fbf6f2;
+  --popover-foreground: #2a1e24;
+  --primary: #7f2d49;
+  --primary-foreground: #fff8f4;
+  --secondary: #e9d9d2;
+  --secondary-foreground: #37262f;
+  --muted: #ede0da;
+  --muted-foreground: #6a5660;
+  --accent: #e5d2cb;
+  --accent-foreground: #37262f;
+  --destructive: #b42318;
+  --destructive-foreground: #fff8f4;
+  --border: #d8c5bd;
+  --control: #9b7582;
+  --input: #9b7582;
+  --ring: #7f2d49;
+
+  --chart-1: #7f2d49;
+  --chart-2: #c98a9c;
+  --chart-3: #e9d9d2;
+  --chart-4: #2a1e24;
+  --chart-5: #b5768a;
+
+  --sidebar: #ede0da;
+  --sidebar-foreground: #2a1e24;
+  --sidebar-primary: #7f2d49;
+  --sidebar-primary-foreground: #fff8f4;
+  --sidebar-accent: #e5d2cb;
+  --sidebar-accent-foreground: #37262f;
+  --sidebar-border: #d8c5bd;
+  --sidebar-ring: #7f2d49;
+
+  --paper-glow: rgba(201, 138, 156, 0.16);
+}
+
+.dark {
+  --background: #171114;
+  --foreground: #f4ecea;
+  --card: #21181c;
+  --card-foreground: #f4ecea;
+  --popover: #21181c;
+  --popover-foreground: #f4ecea;
+  --primary: #e4a3b5;
+  --primary-foreground: #2b141d;
+  --secondary: #2c2026;
+  --secondary-foreground: #f4ecea;
+  --muted: #2a1f24;
+  --muted-foreground: #b9a6ac;
+  --accent: #3a2731;
+  --accent-foreground: #f4ecea;
+  --destructive: #f87171;
+  --destructive-foreground: #2b141d;
+  --border: #3a2a32;
+  --control: #7a5f6c;
+  --input: #7a5f6c;
+  --ring: #e4a3b5;
+
+  --chart-1: #e4a3b5;
+  --chart-2: #c98a9c;
+  --chart-3: #8e3552;
+  --chart-4: #f4ecea;
+  --chart-5: #b5768a;
+
+  --sidebar: #1d1519;
+  --sidebar-foreground: #f4ecea;
+  --sidebar-primary: #e4a3b5;
+  --sidebar-primary-foreground: #2b141d;
+  --sidebar-accent: #3a2731;
+  --sidebar-accent-foreground: #f4ecea;
+  --sidebar-border: #3a2a32;
+  --sidebar-ring: #e4a3b5;
+
+  --paper-glow: rgba(228, 163, 181, 0.1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  .theme-light {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    background-image:
+      radial-gradient(ellipse 70% 45% at 85% -5%, var(--paper-glow), transparent 65%),
+      radial-gradient(ellipse 45% 35% at 0% 20%, var(--paper-glow), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+
+  a {
+    @apply transition-colors;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-sans text-[0.7rem] font-medium uppercase tracking-[0.18em] text-primary;
+  }
+
+  .editorial-rule {
+    @apply border-t border-border;
+  }
+
+  .prose-article {
+    @apply font-serif text-[1.075rem] leading-[1.85] text-foreground/90 sm:text-[1.15rem];
+  }
+
+  .prose-article > * + * {
+    @apply mt-6;
+  }
+
+  .prose-article h2 {
+    @apply mt-12 mb-4 text-[1.65rem] leading-tight font-medium text-foreground sm:text-[1.85rem];
+  }
+
+  .prose-article h3 {
+    @apply mt-9 mb-3 text-[1.3rem] leading-snug font-medium text-foreground;
+  }
+
+  .prose-article a {
+    @apply font-sans text-[0.95em] font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary;
+  }
+
+  .prose-article strong {
+    @apply font-semibold text-foreground;
+  }
+
+  .prose-article blockquote {
+    @apply my-9 border-l-2 border-primary pl-6 font-serif text-[1.35rem] leading-[1.5] text-foreground italic sm:text-[1.5rem];
+  }
+
+  .prose-article ul,
+  .prose-article ol {
+    @apply space-y-2.5 pl-6;
+  }
+
+  .prose-article ul {
+    @apply list-disc marker:text-primary;
+  }
+
+  .prose-article ol {
+    @apply list-decimal marker:font-sans marker:text-sm marker:text-primary;
+  }
+
+  .prose-article hr {
+    @apply my-12 border-border;
+  }
+
+  .prose-article img {
+    @apply my-10 w-full rounded-lg border border-border;
+  }
+
+  .prose-article code {
+    @apply rounded bg-muted px-1.5 py-0.5 font-sans text-[0.85em] text-foreground;
+  }
+
+  .prose-article pre {
+    @apply overflow-x-auto rounded-lg border border-border bg-card p-5 font-sans text-sm leading-relaxed;
+  }
+
+  .prose-article pre code {
+    @apply bg-transparent p-0;
+  }
+}

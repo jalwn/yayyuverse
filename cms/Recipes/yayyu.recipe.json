@@ -1,0 +1,995 @@
+{
+  "name": "YayyuBlog",
+  "displayName": "Yayyu Blog",
+  "description": "Headless blog for Yayyuverse with essays, journal entries, tags, site settings, and an about page.",
+  "author": "Yayyu",
+  "website": "",
+  "version": "1.0.0",
+  "issetuprecipe": true,
+  "categories": [
+    "default"
+  ],
+  "tags": [
+    "blog",
+    "headless"
+  ],
+  "variables": {
+    "siteSettingsId": "[js:uuid()]",
+    "aboutPageId": "[js:uuid()]",
+    "tagNotesId": "[js:uuid()]",
+    "tagEverydayId": "[js:uuid()]",
+    "tagReadingId": "[js:uuid()]",
+    "tagIdeasId": "[js:uuid()]",
+    "tagLifeId": "[js:uuid()]",
+    "tagsContentItemId": "[js:uuid()]"
+  },
+  "steps": [
+    {
+      "name": "feature",
+      "enable": [
+        "OrchardCore.Admin",
+        "OrchardCore.Diagnostics",
+        "OrchardCore.Features",
+        "OrchardCore.Navigation",
+        "OrchardCore.Recipes",
+        "OrchardCore.Resources",
+        "OrchardCore.Roles",
+        "OrchardCore.Security",
+        "OrchardCore.Settings",
+        "OrchardCore.Themes",
+        "OrchardCore.Users",
+        "OrchardCore.Alias",
+        "OrchardCore.Autoroute",
+        "OrchardCore.ContentFields",
+        "OrchardCore.ContentPreview",
+        "OrchardCore.Contents",
+        "OrchardCore.ContentTypes",
+        "OrchardCore.Indexing",
+        "OrchardCore.Markdown",
+        "OrchardCore.Media",
+        "OrchardCore.Taxonomies",
+        "OrchardCore.Title",
+        "OrchardCore.Apis.GraphQL",
+        "TheAdmin",
+        "TheTheme"
+      ]
+    },
+    {
+      "name": "Roles",
+      "Roles": [
+        {
+          "Name": "Anonymous",
+          "Description": "A system role representing all non-authenticated users.",
+          "Permissions": [
+            "ViewContent",
+            "ExecuteGraphQL"
+          ]
+        },
+        {
+          "Name": "Authenticated",
+          "Description": "A system role representing all authenticated users.",
+          "Permissions": [
+            "ViewContent",
+            "ExecuteGraphQL"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "themes",
+      "admin": "TheAdmin",
+      "site": "TheTheme"
+    },
+    {
+      "name": "ContentDefinition",
+      "ContentTypes": [
+        {
+          "Name": "Post",
+          "DisplayName": "Post",
+          "Hidden": false,
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Listable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "posts/{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "PartName": "MarkdownBodyPart",
+              "Name": "MarkdownBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Editor": "Wysiwyg",
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "PartName": "Post",
+              "Name": "Post",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Tag",
+          "DisplayName": "Tag",
+          "Settings": {
+            "ContentTypeSettings": {}
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "Tag",
+              "Name": "Tag",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ Model.ContentItem | display_text | slugify }}",
+                  "ManageContainedItemRoutes": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "AboutPage",
+          "DisplayName": "About Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Listable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "MarkdownBodyPart",
+              "Name": "MarkdownBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Editor": "Wysiwyg",
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "PartName": "AboutPage",
+              "Name": "AboutPage",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "SiteSettings",
+          "DisplayName": "Site Settings",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Draftable": true,
+              "Versionable": true,
+              "Listable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "SiteSettings",
+              "Name": "SiteSettings",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ContentParts": [
+        {
+          "Name": "Post",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Kind",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Kind",
+                  "Editor": "PredefinedList",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Choose Essay for longer writing, or Journal for short diary-style entries."
+                },
+                "TextFieldPredefinedListEditorSettings": {
+                  "Options": [
+                    {
+                      "name": "Essay",
+                      "value": "Essay"
+                    },
+                    {
+                      "name": "Journal",
+                      "value": "Journal"
+                    }
+                  ],
+                  "Editor": "Dropdown",
+                  "DefaultValue": "Essay"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Excerpt",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Excerpt",
+                  "Editor": "TextArea",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Short summary shown on cards and at the top of the article."
+                }
+              }
+            },
+            {
+              "FieldName": "MediaField",
+              "Name": "CoverImage",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Cover Image",
+                  "Position": "2"
+                },
+                "MediaFieldSettings": {
+                  "Multiple": false,
+                  "AllowAnchors": true
+                }
+              }
+            },
+            {
+              "FieldName": "DateTimeField",
+              "Name": "PublishedDate",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Published Date",
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Tags",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Tags",
+                  "Editor": "Tags",
+                  "DisplayMode": "Tags",
+                  "Position": "4"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]"
+                },
+                "TaxonomyFieldTagsEditorSettings": {}
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "Featured",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Feature on home page",
+                  "Position": "5"
+                },
+                "BooleanFieldSettings": {
+                  "Label": "Feature on home page",
+                  "Hint": "Tick to show this post in the Featured section (applies to essays and journal entries).",
+                  "DefaultValue": false
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "ShowInHomeJournal",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Show in home Journal section",
+                  "Position": "6"
+                },
+                "BooleanFieldSettings": {
+                  "Label": "Show in home Journal section",
+                  "Hint": "Only applies to Journal entries. Tick to include this entry in the Journal section on the home page.",
+                  "DefaultValue": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "AboutPage",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Tagline",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Tagline",
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Focus",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Focus Areas",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Location",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Location",
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "FieldName": "MediaField",
+              "Name": "Portrait",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Portrait",
+                  "Position": "3"
+                },
+                "MediaFieldSettings": {
+                  "Multiple": false,
+                  "AllowAnchors": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "SiteSettings",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "SiteTitle",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Blog Title",
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Tagline",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Tagline",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "HomeIntro",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Home Intro",
+                  "Editor": "TextArea",
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "FooterNote",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Footer Note",
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "content",
+      "Data": [
+        {
+          "ContentItemId": "[js: variables('tagsContentItemId')]",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "ContentType": "Taxonomy",
+          "DisplayText": "Tags",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Tags"
+          },
+          "AliasPart": {
+            "Alias": "tags"
+          },
+          "TaxonomyPart": {
+            "Terms": [
+              {
+                "ContentItemId": "[js: variables('tagNotesId')]",
+                "ContentType": "Tag",
+                "DisplayText": "Notes",
+                "TitlePart": {
+                  "Title": "Notes"
+                },
+                "AutoroutePart": {
+                  "Path": "notes"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]"
+                }
+              },
+              {
+                "ContentItemId": "[js: variables('tagEverydayId')]",
+                "ContentType": "Tag",
+                "DisplayText": "Everyday",
+                "TitlePart": {
+                  "Title": "Everyday"
+                },
+                "AutoroutePart": {
+                  "Path": "everyday"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]"
+                }
+              },
+              {
+                "ContentItemId": "[js: variables('tagReadingId')]",
+                "ContentType": "Tag",
+                "DisplayText": "Reading",
+                "TitlePart": {
+                  "Title": "Reading"
+                },
+                "AutoroutePart": {
+                  "Path": "reading"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]"
+                }
+              },
+              {
+                "ContentItemId": "[js: variables('tagIdeasId')]",
+                "ContentType": "Tag",
+                "DisplayText": "Ideas",
+                "TitlePart": {
+                  "Title": "Ideas"
+                },
+                "AutoroutePart": {
+                  "Path": "ideas"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]"
+                }
+              },
+              {
+                "ContentItemId": "[js: variables('tagLifeId')]",
+                "ContentType": "Tag",
+                "DisplayText": "Life",
+                "TitlePart": {
+                  "Title": "Life"
+                },
+                "AutoroutePart": {
+                  "Path": "life"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]"
+                }
+              }
+            ],
+            "TermContentType": "Tag"
+          },
+          "AutoroutePart": {
+            "Path": "tags",
+            "RouteContainedItems": true
+          }
+        },
+        {
+          "ContentItemId": "[js: variables('siteSettingsId')]",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "ContentType": "SiteSettings",
+          "DisplayText": "Site Settings",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Site Settings"
+          },
+          "SiteSettings": {
+            "SiteTitle": {
+              "Text": "Yayyuverse"
+            },
+            "Tagline": {
+              "Text": "A small universe of notes and days."
+            },
+            "HomeIntro": {
+              "Text": "I'm Yayyu. This is my little corner of the internet for notes, journals, and whatever I'm currently curious about."
+            },
+            "FooterNote": {
+              "Text": "© 2026 Yayyuverse. All rights reserved."
+            }
+          }
+        },
+        {
+          "ContentItemId": "[js: variables('aboutPageId')]",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "ContentType": "AboutPage",
+          "DisplayText": "About",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "About Yayyu"
+          },
+          "MarkdownBodyPart": {
+            "Markdown": "Yayyu is a public policy graduate of the University of Tokyo's Graduate School of Public Policy (GrasPP). She writes about whatever catches her interest — policy, cities, books, everyday observations, and the small things she's doing and learning.\n\nShe is also Babaa to her niblings, Rayaa and Rayyan, who she loves very much.\n\nYayyuverse is her corner of the internet: part notebook, part journal, part collection of things worth keeping."
+          },
+          "AboutPage": {
+            "Tagline": {
+              "Text": "Writer, public policy graduate, and Babaa to Rayaa and Rayyan."
+            },
+            "Focus": {
+              "Text": "Writing · Everyday life · Things I’m learning"
+            },
+            "Location": {
+              "Text": "Malé, Maldives"
+            }
+          }
+        },
+        {
+          "ContentType": "Post",
+          "ContentItemId": "[js: uuid()]",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "DisplayText": "Lorem ipsum dolor sit amet",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Lorem ipsum dolor sit amet"
+          },
+          "AutoroutePart": {
+            "Path": "posts/lorem-ipsum-dolor-sit-amet"
+          },
+          "MarkdownBodyPart": {
+            "Markdown": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\n## Lorem ipsum dolor sit amet\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\n> Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.\n\n## Ut enim ad minima veniam\n\nNeque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem."
+          },
+          "Post": {
+            "Kind": {
+              "Text": "Essay"
+            },
+            "Excerpt": {
+              "Text": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+            },
+            "Featured": {
+              "Value": true
+            },
+            "ShowInHomeJournal": {
+              "Value": false
+            },
+            "PublishedDate": {
+              "Value": "2026-12-08T09:00:00Z"
+            },
+            "Tags": {
+              "TermContentItemIds": [
+                "[js: variables('tagNotesId')]",
+                "[js: variables('tagReadingId')]"
+              ],
+              "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]",
+              "TagNames": [
+                "Notes",
+                "Reading"
+              ]
+            }
+          }
+        },
+        {
+          "ContentType": "Post",
+          "ContentItemId": "[js: uuid()]",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "DisplayText": "Consectetur adipiscing elit",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Consectetur adipiscing elit"
+          },
+          "AutoroutePart": {
+            "Path": "posts/consectetur-adipiscing-elit"
+          },
+          "MarkdownBodyPart": {
+            "Markdown": "Consectetur adipiscing elit, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\n## Lorem ipsum dolor sit amet\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\n> Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.\n\n## Ut enim ad minima veniam\n\nNeque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem."
+          },
+          "Post": {
+            "Kind": {
+              "Text": "Essay"
+            },
+            "Excerpt": {
+              "Text": "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+            },
+            "Featured": {
+              "Value": false
+            },
+            "ShowInHomeJournal": {
+              "Value": false
+            },
+            "PublishedDate": {
+              "Value": "2026-11-28T09:00:00Z"
+            },
+            "Tags": {
+              "TermContentItemIds": [
+                "[js: variables('tagEverydayId')]",
+                "[js: variables('tagLifeId')]"
+              ],
+              "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]",
+              "TagNames": [
+                "Everyday",
+                "Life"
+              ]
+            }
+          }
+        },
+        {
+          "ContentType": "Post",
+          "ContentItemId": "[js: uuid()]",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "DisplayText": "Sed do eiusmod tempor",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Sed do eiusmod tempor"
+          },
+          "AutoroutePart": {
+            "Path": "posts/sed-do-eiusmod-tempor"
+          },
+          "MarkdownBodyPart": {
+            "Markdown": "Sed do eiusmod tempor, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\n## Lorem ipsum dolor sit amet\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\n> Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.\n\n## Ut enim ad minima veniam\n\nNeque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem."
+          },
+          "Post": {
+            "Kind": {
+              "Text": "Essay"
+            },
+            "Excerpt": {
+              "Text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore."
+            },
+            "Featured": {
+              "Value": false
+            },
+            "ShowInHomeJournal": {
+              "Value": false
+            },
+            "PublishedDate": {
+              "Value": "2026-11-15T09:00:00Z"
+            },
+            "Tags": {
+              "TermContentItemIds": [
+                "[js: variables('tagReadingId')]",
+                "[js: variables('tagIdeasId')]"
+              ],
+              "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]",
+              "TagNames": [
+                "Reading",
+                "Ideas"
+              ]
+            }
+          }
+        },
+        {
+          "ContentType": "Post",
+          "ContentItemId": "[js: uuid()]",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "DisplayText": "Ut labore et dolore magna",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Ut labore et dolore magna"
+          },
+          "AutoroutePart": {
+            "Path": "posts/ut-labore-et-dolore-magna"
+          },
+          "MarkdownBodyPart": {
+            "Markdown": "Ut labore et dolore magna, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\n## Lorem ipsum dolor sit amet\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\n> Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.\n\n## Ut enim ad minima veniam\n\nNeque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem."
+          },
+          "Post": {
+            "Kind": {
+              "Text": "Essay"
+            },
+            "Excerpt": {
+              "Text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt."
+            },
+            "Featured": {
+              "Value": false
+            },
+            "ShowInHomeJournal": {
+              "Value": false
+            },
+            "PublishedDate": {
+              "Value": "2026-10-30T09:00:00Z"
+            },
+            "Tags": {
+              "TermContentItemIds": [
+                "[js: variables('tagLifeId')]",
+                "[js: variables('tagEverydayId')]"
+              ],
+              "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]",
+              "TagNames": [
+                "Life",
+                "Everyday"
+              ]
+            }
+          }
+        },
+        {
+          "ContentType": "Post",
+          "ContentItemId": "[js: uuid()]",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "DisplayText": "Quis nostrud exercitation",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Quis nostrud exercitation"
+          },
+          "AutoroutePart": {
+            "Path": "posts/quis-nostrud-exercitation"
+          },
+          "MarkdownBodyPart": {
+            "Markdown": "Quis nostrud exercitation, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\n## Lorem ipsum dolor sit amet\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\n> Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.\n\n## Ut enim ad minima veniam\n\nNeque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem."
+          },
+          "Post": {
+            "Kind": {
+              "Text": "Essay"
+            },
+            "Excerpt": {
+              "Text": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."
+            },
+            "Featured": {
+              "Value": false
+            },
+            "ShowInHomeJournal": {
+              "Value": false
+            },
+            "PublishedDate": {
+              "Value": "2026-10-12T09:00:00Z"
+            },
+            "Tags": {
+              "TermContentItemIds": [
+                "[js: variables('tagNotesId')]",
+                "[js: variables('tagIdeasId')]"
+              ],
+              "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]",
+              "TagNames": [
+                "Notes",
+                "Ideas"
+              ]
+            }
+          }
+        },
+        {
+          "ContentType": "Post",
+          "ContentItemId": "[js: uuid()]",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "DisplayText": "Lorem ipsum dolor sit amet",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Lorem ipsum dolor sit amet"
+          },
+          "AutoroutePart": {
+            "Path": "posts/journal-lorem-ipsum-dolor-sit-amet"
+          },
+          "MarkdownBodyPart": {
+            "Markdown": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nUt enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore."
+          },
+          "Post": {
+            "Kind": {
+              "Text": "Journal"
+            },
+            "Excerpt": {
+              "Text": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium."
+            },
+            "Featured": {
+              "Value": true
+            },
+            "ShowInHomeJournal": {
+              "Value": false
+            },
+            "PublishedDate": {
+              "Value": "2026-11-20T09:00:00Z"
+            },
+            "Tags": {
+              "TermContentItemIds": [
+                "[js: variables('tagNotesId')]",
+                "[js: variables('tagEverydayId')]"
+              ],
+              "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]",
+              "TagNames": [
+                "Notes",
+                "Everyday"
+              ]
+            }
+          }
+        },
+        {
+          "ContentType": "Post",
+          "ContentItemId": "[js: uuid()]",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "DisplayText": "Consectetur adipiscing elit",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Consectetur adipiscing elit"
+          },
+          "AutoroutePart": {
+            "Path": "posts/journal-consectetur-adipiscing-elit"
+          },
+          "MarkdownBodyPart": {
+            "Markdown": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nUt enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore."
+          },
+          "Post": {
+            "Kind": {
+              "Text": "Journal"
+            },
+            "Excerpt": {
+              "Text": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur."
+            },
+            "Featured": {
+              "Value": false
+            },
+            "ShowInHomeJournal": {
+              "Value": true
+            },
+            "PublishedDate": {
+              "Value": "2026-11-10T09:00:00Z"
+            },
+            "Tags": {
+              "TermContentItemIds": [
+                "[js: variables('tagLifeId')]"
+              ],
+              "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]",
+              "TagNames": [
+                "Life"
+              ]
+            }
+          }
+        },
+        {
+          "ContentType": "Post",
+          "ContentItemId": "[js: uuid()]",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "DisplayText": "Sed do eiusmod tempor",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Sed do eiusmod tempor"
+          },
+          "AutoroutePart": {
+            "Path": "posts/journal-sed-do-eiusmod-tempor"
+          },
+          "MarkdownBodyPart": {
+            "Markdown": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nUt enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore."
+          },
+          "Post": {
+            "Kind": {
+              "Text": "Journal"
+            },
+            "Excerpt": {
+              "Text": "Ut enim ad minima veniam, quis nostrum exercitationem ullam."
+            },
+            "Featured": {
+              "Value": false
+            },
+            "ShowInHomeJournal": {
+              "Value": true
+            },
+            "PublishedDate": {
+              "Value": "2026-10-20T09:00:00Z"
+            },
+            "Tags": {
+              "TermContentItemIds": [
+                "[js: variables('tagNotesId')]",
+                "[js: variables('tagReadingId')]"
+              ],
+              "TaxonomyContentItemId": "[js: variables('tagsContentItemId')]",
+              "TagNames": [
+                "Notes",
+                "Reading"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

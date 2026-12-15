@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+node_modules
+.nuxt
+.output
+bin
+obj
+App_Data
+cms/appsettings.Development.json
+cms/appsettings.Production.json
+cms/wwwroot/media/
+cms/Localization/
