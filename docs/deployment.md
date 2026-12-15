@@ -100,7 +100,7 @@ just deploy
 3. `docker compose -f docker-compose.production.yml up -d --remove-orphans`
 4. `docker image prune -f`
 
-> After the first GitHub push, `/opt/yayyuverse` is switched to a Git clone/reset of `origin/main` so `git pull` works; ignored server files (`.env`, `cms/appsettings.Production.json`) are preserved.
+> `/opt/yayyuverse` is now a Git checkout tracking `origin/main`; ignored server files (`.env`, `cms/appsettings.Production.json`) are preserved across pulls.
 
 ## Useful just recipes
 
@@ -162,7 +162,7 @@ Workflow: `.github/workflows/deploy.yml` runs on push to `main` (or manual dispa
 3. `bun run build`
 4. SSH to VPS with a dedicated GitHub Actions deploy key stored in repo Secrets and run the deploy script
 
-**Required GitHub Repository Secrets** (Settings → Secrets and variables → Actions):
+**Required GitHub Environment Secrets** — environment name `production` (Settings → Environments → production, or add to Repository secrets if preferred). The workflow's `deploy` job declares `environment: production`:
 
 | Secret | Value |
 | --- | --- |
@@ -170,7 +170,7 @@ Workflow: `.github/workflows/deploy.yml` runs on push to `main` (or manual dispa
 | `VPS_USER` | `root` |
 | `VPS_SSH_PRIVATE_KEY` | contents of local `~/.ssh/id_ed25519_github_actions` (private key; never commit) |
 
-The matching public key `~/.ssh/id_ed25519_github_actions.pub` is installed on the VPS in `/root/.ssh/authorized_keys` with a forced command that only runs `/opt/yayyuverse/deploy/deploy.sh` (plus forwarding disabled). Server credentials stay in encrypted GitHub Secrets; logs/output don't reveal them.
+The matching public key `~/.ssh/id_ed25519_github_actions.pub` is installed on the VPS in `/root/.ssh/authorized_keys` with a forced command that only runs `/opt/yayyuverse/deploy/deploy.sh` (plus forwarding disabled). Server credentials stay in encrypted GitHub secrets; logs/output don't reveal them. The workflow was verified end-to-end with a successful run on `main`.
 
 First-time GitHub setup:
 
