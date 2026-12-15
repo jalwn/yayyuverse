@@ -29,6 +29,7 @@ services:
     volumes:
       - cms_app_data:/app/App_Data
       - cms_media:/app/wwwroot/media
+      - cms_keys:/root/.aspnet/DataProtection-Keys
       - ./cms/appsettings.Production.json:/app/appsettings.Production.json:ro
     ports:
       - "127.0.0.1:5050:5050"
@@ -68,5 +69,6 @@ volumes:
   pgdata:
   cms_app_data:
   cms_media:
+  cms_keys:
   caddy_data:
   caddy_config:
