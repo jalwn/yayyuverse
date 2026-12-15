@@ -1,0 +1,72 @@
+name: yayyuverse
+
+services:
+  postgres:
+    image: postgres:latest
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  cms:
+    build:
+      context: ./cms
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5050
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - cms_app_data:/app/App_Data
+      - cms_media:/app/wwwroot/media
+      - ./cms/appsettings.Production.json:/app/appsettings.Production.json:ro
+    ports:
+      - "127.0.0.1:5050:5050"
+
+  blog:
+    build:
+      context: ./blog
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      NUXT_CMS_URL: http://cms:5050
+      NUXT_PUBLIC_CMS_URL: https://yayyu.com
+      NUXT_PUBLIC_SITE_URL: https://yayyu.com
+    depends_on:
+      - cms
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - blog
+      - cms
+
+volumes:
+  pgdata:
+  cms_app_data:
+  cms_media:
+  caddy_data:
+  caddy_config:

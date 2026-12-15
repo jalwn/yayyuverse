@@ -9,8 +9,7 @@ Yayyuverse is Yayyu’s personal blog: “A small universe of notes and days.”
 - [Design system](design-system.md) — brand, colors, contrast, typography, components, logo, and artwork
 - [Development](development.md) — local setup, commands, reset steps, and troubleshooting
 - [Decisions](decisions.md) — key product and technical decisions
-
-Deployment documentation will be added after the deployment plan is finalized.
+- [Deployment](deployment.md) — VPS architecture, secrets, backups, CI/CD
 
 ## Quick links
 

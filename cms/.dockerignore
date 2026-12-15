@@ -1,0 +1,10 @@
+bin
+obj
+App_Data
+wwwroot/media
+Localization
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Development.example.json
+appsettings.Production.example.json
+*.log

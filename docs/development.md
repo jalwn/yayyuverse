@@ -59,6 +59,8 @@ Open http://localhost:3000.
 
 ## Everyday commands
 
+A `justfile` wraps frequent commands (`just --list`).
+
 ```bash
 # CMS
 cd cms

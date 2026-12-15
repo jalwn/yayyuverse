@@ -1,8 +1,16 @@
+using Microsoft.AspNetCore.HttpOverrides;
 using OrchardCore.Logging;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Host.UseNLogHost();
+
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownNetworks.Clear();
+    options.KnownProxies.Clear();
+});
 
 builder.Services
     .AddOrchardCms()
@@ -15,6 +23,8 @@ builder.Services
 ;
 
 var app = builder.Build();
+
+app.UseForwardedHeaders();
 
 if (!app.Environment.IsDevelopment())
 {

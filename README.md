@@ -10,6 +10,7 @@ Personal blog for **Yayyu** — “A small universe of notes and days.” Built 
 - [docs/design-system.md](docs/design-system.md) — brand, tokens, components, logo, artwork
 - [docs/development.md](docs/development.md) — local setup and troubleshooting
 - [docs/decisions.md](docs/decisions.md) — key decisions
+- [docs/deployment.md](docs/deployment.md) — production VPS, backups, CI/CD
 
 ## Quick start
 
@@ -42,4 +43,16 @@ Never commit `.env`, `cms/appsettings.Development.json`, `cms/appsettings.Produc
 cd blog
 npx nuxi typecheck
 bun run build
+```
+
+## Common commands (`just`)
+
+```bash
+just --list
+just db-up      # local postgres
+just cms        # local Orchard CMS
+just blog       # local Nuxt dev
+just check      # typecheck + production build
+just deploy     # SSH deploy from local machine
+just backup     # run backup on VPS
 ```

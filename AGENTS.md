@@ -19,6 +19,7 @@ Yayyuverse is a personal blog for **Yayyu** (“A small universe of notes and da
 | `cms/appsettings*.example.json` | Committed examples for local/production Orchard config |
 | `docs/` | Architecture, content model, design system, development, decisions |
 | `blog/app/pages/logo-lab.vue` | No-index design sandbox for logo comparison |
+| `docker-compose.production.yml`, `deploy/`, `justfile` | Production deployment config and command shortcuts |
 
 ## Product context
 
@@ -40,6 +41,8 @@ Never commit real credentials or runtime data.
 - Keep `*.example.json` and `.env.example` updated when configuration shape changes.
 
 ## Local commands
+
+`justfile` documents common commands (`just --list`, `just cms`, `just blog`, `just check`).
 
 ```bash
 # from repo root

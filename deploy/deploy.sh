@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_DIR="${APP_DIR:-/opt/yayyuverse}"
+COMPOSE_FILE="$APP_DIR/docker-compose.production.yml"
+
+cd "$APP_DIR"
+
+git pull --ff-only
+
+docker compose -f "$COMPOSE_FILE" build
+docker compose -f "$COMPOSE_FILE" up -d --remove-orphans
+docker image prune -f

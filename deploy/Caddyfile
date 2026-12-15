@@ -1,0 +1,20 @@
+# Caddy reverse proxy for Yayyuverse
+
+yayyu.com {
+	encode zstd gzip
+	handle /media/* {
+		reverse_proxy cms:5050
+	}
+	handle {
+		reverse_proxy blog:3000
+	}
+}
+
+www.yayyu.com {
+	redir https://yayyu.com{uri} permanent
+}
+
+admin.yayyu.com {
+	encode zstd gzip
+	reverse_proxy cms:5050
+}
