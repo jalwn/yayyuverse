@@ -1,10 +1,10 @@
 ---
 title: Ut labore et dolore magna
-kind: Essay
 description: Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.
 featured: false
-showInHomeJournal: false
+kind: Essay
 publishedDate: '2026-10-30T09:00:00Z'
+showInHomeJournal: false
 tags:
   - Life
   - Everyday

@@ -1,10 +1,10 @@
 ---
 title: Lorem ipsum dolor sit amet
-kind: Journal
 description: Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.
 featured: true
-showInHomeJournal: false
+kind: Journal
 publishedDate: '2026-11-20T09:00:00Z'
+showInHomeJournal: false
 tags:
   - Notes
   - Everyday

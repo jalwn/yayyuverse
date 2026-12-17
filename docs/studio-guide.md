@@ -38,7 +38,7 @@ Studio 1.8 uses the **Comark** Markdown parser/serializer. If a raw content file
 
 This is **not an error**. Click **Apply** to convert the file to canonical Comark formatting and make it publish-ready; subsequent edits save canonically and the banner should not return. Studio may normalize YAML (e.g. quote numeric strings such as `featuredOrder: '1'`); our content mapping handles numeric strings.
 
-All seed content (`about.md`, `site.yml`, `posts/*.md`) was normalized to canonical Comark formatting and the duplicate `description` key in `consectetur-adipiscing-elit.md` was removed, so existing files should open without the banner. If a future file triggers it after hand-editing, clicking Apply once is safe.
+All seed content (`about.md`, `site.yml`, `posts/*.md`) was matched to Studio’s own canonical output (`contentFromDocument`) and the duplicate `description` key in `consectetur-adipiscing-elit.md` was removed, so existing files should open without the banner. Canonical output keeps core fields first (`title`, `description`) then schema/DB field order (e.g. posts: `featured`, `featuredOrder`, `kind`, `publishedDate`, `showInHomeJournal`, `sourceLabel`, `sourceUrl`, `tags`; `site.yml`: `footerNote`, `homeIntro`, `siteTitle`, `tagline`), and preserves a blank line before nested lists. If a future file triggers the banner after hand-editing, clicking Apply once is safe.
 
 ## Known Studio quirks / workarounds
 

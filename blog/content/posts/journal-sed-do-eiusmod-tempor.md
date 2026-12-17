@@ -1,10 +1,10 @@
 ---
 title: Sed do eiusmod tempor
-kind: Journal
 description: Ut enim ad minima veniam, quis nostrum exercitationem ullam.
 featured: false
-showInHomeJournal: true
+kind: Journal
 publishedDate: '2026-10-20T09:00:00Z'
+showInHomeJournal: true
 tags:
   - Notes
   - Reading

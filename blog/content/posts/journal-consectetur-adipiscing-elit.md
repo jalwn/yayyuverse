@@ -1,10 +1,10 @@
 ---
 title: Consectetur adipiscing elit
-kind: Journal
 description: Nemo enim ipsam voluptatem quia voluptas sit aspernatur.
 featured: false
-showInHomeJournal: true
+kind: Journal
 publishedDate: '2026-11-10T09:00:00Z'
+showInHomeJournal: true
 tags:
   - Life
 ---

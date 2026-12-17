@@ -1,10 +1,10 @@
 ---
 title: Quis nostrud exercitation
-kind: Essay
 description: Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.
 featured: false
-showInHomeJournal: false
+kind: Essay
 publishedDate: '2026-10-12T09:00:00Z'
+showInHomeJournal: false
 tags:
   - Notes
   - Ideas

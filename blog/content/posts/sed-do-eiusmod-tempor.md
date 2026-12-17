@@ -1,10 +1,10 @@
 ---
 title: Sed do eiusmod tempor
-kind: Essay
 description: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
 featured: false
-showInHomeJournal: false
+kind: Essay
 publishedDate: '2026-11-15T09:00:00Z'
+showInHomeJournal: false
 tags:
   - Reading
   - Ideas

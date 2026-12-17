@@ -33,6 +33,7 @@ tags:
 ## Activities and Travel
 
 - See the new seven wonders of the world with my beautiful sister
+
   - Taj Mahal, India
   - Great Wall of China, China
   - Great Pyramid of Giza, Egypt
@@ -41,13 +42,13 @@ tags:
   - Chichen Itza, Mexico
   - Machu Picchu, Peru,
   - Christ the Redeemer, Brazil
-- ~~[Skydive in Masterton](https://www.skydivewellington.nz/)~~~~, New Zealand~~
+- ~~[Skydive in Masterton](https://www.skydivewellington.nz/)\~\~\~\~, New Zealand~~
 - Bungee Jump at Victoria Falls, Zimbabwe
 - Go to Antarctica
 - ~~Go to New Zealand~~
 - Go to Japan
 - Have boba in Taiwan
-- ~~Participate in the~~ ~~[26th Asia-Pacific Regional Scout Jamboree](https://members.scout.org/sites/default/files/library_files/26th%20APR%20Jam%20Web%20Report.pdf)~~~~, Mt. Makiling, Philippines~~
+- ~~Participate in the~~ ~~[26th Asia-Pacific Regional Scout Jamboree](https://members.scout.org/sites/default/files/library_files/26th%20APR%20Jam%20Web%20Report.pdf)\~\~\~\~, Mt. Makiling, Philippines~~
 - Eat a croissant in France
 - Climb Mount Kilimanjaro, Tanzania
 - See the northern lights or Aurora Borealis
