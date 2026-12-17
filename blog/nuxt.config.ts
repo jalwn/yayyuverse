@@ -4,7 +4,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/tailwind.css'],
-  modules: ['@nuxt/content', '@nuxtjs/color-mode', 'shadcn-nuxt', 'nuxt-studio'],
+  modules: ['@nuxt/content', '@nuxtjs/color-mode', 'shadcn-nuxt', '@nuxthub/core', 'nuxt-studio'],
   colorMode: {
     classSuffix: '',
     preference: 'system',
@@ -24,7 +24,13 @@ export default defineNuxtConfig({
       }
     },
   },
+  hub: {
+    blob: true,
+  },
   studio: {
+    media: {
+      external: true,
+    },
     repository: {
       provider: 'github',
       owner: 'jalwn',

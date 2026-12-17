@@ -107,6 +107,17 @@ Pilot readiness checks already verified against a production build with placehol
 - Apply formatting canonicalizes frontmatter (unquotes values, reorders keys); body and `::callout` MDC preserved.
 - Local GitHub OAuth session successfully used with GitHub account primary email `oldmanscreaming@gmail.com`; moderators list includes `oldmanscreaming@gmail.com`, `jalwan.waheed@gmail.com`, `rayyaibrahim97@gmail.com`.
 
+## R2 media + Cloudflare DNS (completed)
+
+- Moved `yayyu.com` DNS from Porkbun to Cloudflare; active nameservers `elinore.ns.cloudflare.com` and `george.ns.cloudflare.com`.
+- Preserved records in Cloudflare: A `@`/`www`/`admin` → `189.31.81.19` (DNS-only/grey cloud), MX `fwd1.porkbun.com` (10) + `fwd2.porkbun.com` (20), SPF TXT `v=spf1 include:_spf.porkbun.com ~all`, old `_acme-challenge` TXT records. App hosts stay DNS-only so Caddy owns origin TLS; `media.yayyu.com` is proxied through R2.
+- R2 bucket `yayyu-media` created with Wrangler (`bunx wrangler login`, interactive OAuth); bucket custom domain `media.yayyu.com` attached via `wrangler r2 bucket domain add`, ownership + SSL active. Account ID `ba7c9548d3005d50bc2b50bd7325c796`; endpoint `https://ba7c9548d3005d50bc2b50bd7325c796.r2.cloudflarestorage.com`; region `auto`.
+- R2 API token created (Object Read & Write, scoped to `yayyu-media`); values stored only in ignored `blog/.env.r2` (never committed).
+- App config: added `@nuxthub/core@0.10.16` + `aws4fetch@1.0.20`; module order `@nuxt/content`, color-mode, shadcn, `@nuxthub/core`, `nuxt-studio`; `hub: { blob: true }`; `studio.media.external = true`; `NUXT_PUBLIC_STUDIO_MEDIA_PUBLIC_URL=https://media.yayyu.com`.
+- **NuxtHub runtime blob workaround:** `@nuxthub/core` 0.10.16 reads `S3_*` env at build/prepare time and bakes driver options into generated `node_modules/@nuxthub/blob/blob.mjs`; CI builds without secrets would silently select the filesystem driver, and builds with secrets would embed credentials. Added `blog/modules/r2-blob.ts` which overwrites the generated blob module at `modules:done` with a runtime-env S3 driver (and filesystem fallback when env is absent, e.g. CI prerender). Verified `.output` contains env reads and no baked keys; built blob module listed R2 objects at runtime. Revisit on NuxtHub upgrades.
+- **Nuxt Studio external media workaround:** known upstream bug [#597](https://github.com/nuxt-content/nuxt-studio/issues/597) in 1.8.0/1.8.2 makes external media list items lose the public URL → IPX thumbnails fail (`IPX_FORBIDDEN_DOMAIN`) and inserted media paths are relative. Added `blog/app/plugins/studio-media-public-url.client.ts` wrapping `window.useStudioHost().media.list` so each item's `path` is `join(publicUrl, prefix, fsPath)`. Verified thumbnail request now uses the full `https://media.yayyu.com/studio/...` URL.
+- R2 end-to-end check (dev Studio): uploaded `studio-test.png` via Studio Media tab; confirmed object `studio/studio-test.png` in R2 via S3 LIST; local `public/` untouched; fetched `https://media.yayyu.com/studio/studio-test.png` → `200 image/png` through Cloudflare custom domain; deleted test object (bucket empty).
+
 ## Not yet tested / open risks
 
 - Creating/deleting/renaming documents and media deletion through Studio (production publish of an edit passed).
@@ -114,7 +125,9 @@ Pilot readiness checks already verified against a production build with placehol
 - Studio production bundle size / disabling AI or Studio in production; `$production: { studio: false }` option until auth is configured.
 - Payload 3 not browser-tested; current comparison is paper-only vs Nuxt Studio local test.
 - `better-sqlite3` native dependency compatibility in production Docker build (needs glibc/prebuilt or build tooling).
-- R2 media setup (`@nuxthub/core`, `S3_*`, `NUXT_PUBLIC_STUDIO_MEDIA_PUBLIC_URL`, external media) not configured.
+- Production-mode Studio R2 upload/delete/publish and image insertion into a post not yet re-tested after R2 setup (dev upload + public URL verified).
+- Email forwarding/MX after DNS move should be verified separately.
+- Cloudflare R2 production env vars still need adding to server `.env`/Compose during cutover.
 
 ## Recommendation
 
@@ -124,8 +137,8 @@ Pilot readiness checks already verified against a production build with placehol
 
 1. Add production Studio env vars (`NUXT_STUDIO_AUTH_GITHUB_CLIENT_ID`, `NUXT_STUDIO_AUTH_GITHUB_CLIENT_SECRET`, `NUXT_STUDIO_AUTH_GITHUB_MODERATORS`, 32+ char `NUXT_STUDIO_AUTH_SESSION_SECRET`, `NUXT_PUBLIC_SITE_URL=https://yayyu.com`) to server `.env` and Compose; create production OAuth callback `https://yayyu.com/__nuxt_studio/auth/github`; add Yayyu GitHub account as repo collaborator. Keep `public_repo` scope (`private: false`); switch repository branch back to `main` for cutover.
 2. Decide `/_studio` vs `/admin`; keep `admin.yayyu.com` working or redirect.
-3. Configure R2 media storage or decide to keep media in `/public` in git (test media upload + publish).
-4. Properly fix Prose component rendering (or accept native `<a>` links) and consider disabling Studio AI if unneeded.
+3. Add R2 env vars (`S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT`, `NUXT_PUBLIC_STUDIO_MEDIA_PUBLIC_URL`) to server `.env` and Compose; verify production-mode Studio upload/delete/publish with R2 and an image in a post.
+4. Properly fix Prose component rendering (or accept native `<a>` links) and consider disabling Studio AI if unneeded; track Nuxt Studio #597 and NuxtHub runtime blob workaround for upstream fixes.
 5. Update `blog/AGENTS.md`, `docs/architecture.md`, `docs/content-model.md`, repo AGENTS; remove CMS/Postgres from production compose/Caddy/backup/deploy scripts; ensure Docker image handles `better-sqlite3` or build without it if only build-time.
 6. Merge spike branch to `main`, deploy, verify production OAuth + publish from `https://yayyu.com`; run real post creation/delete/publish end-to-end.
 

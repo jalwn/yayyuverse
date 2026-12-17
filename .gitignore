@@ -12,3 +12,5 @@ cms/appsettings.Development.json
 cms/appsettings.Production.json
 cms/wwwroot/media/
 cms/Localization/
+
+blog/.data
