@@ -1,6 +1,6 @@
 # Spike: Nuxt Content + Nuxt Studio
 
-Status: **validated locally on branch `spike/nuxt-studio`** (uncommitted). Live `main` / Orchard site untouched.
+Status: **spike + production OAuth/publish pilot passed on branch `spike/nuxt-studio`** (pushed to origin). Live `main` / Orchard site untouched.
 
 ## Goal
 
@@ -31,7 +31,7 @@ Dependencies: `@nuxt/content@3.17.0`, `nuxt-studio@1.8.2`, `better-sqlite3@13.2.
 - Updated `server/routes/rss.xml.ts` and `sitemap.xml.ts` to `import { queryCollection } from '@nuxt/content/server'`.
 - Removed old Orchard BFF routes `blog/server/api/*` and `blog/server/utils/orchard.ts`; removed unused `NUXT_CMS_URL` runtime config.
 - Added `blog/app/components/content/Callout.vue` custom MDC component.
-- `nuxt.config.ts`: modules `['@nuxt/content', '@nuxtjs/color-mode', 'shadcn-nuxt', 'nuxt-studio']`; `studio.repository = github:jalwn/yayyuverse#main`; workaround config below.
+- `nuxt.config.ts`: modules `['@nuxt/content', '@nuxtjs/color-mode', 'shadcn-nuxt', 'nuxt-studio']`; `studio.repository = github:jalwn/yayyuverse#main`, `rootDir: 'blog'`, `private: false`; workaround config below.
 
 ## Build workaround required (important)
 
@@ -71,9 +71,9 @@ Nuxt Content's Markdown parser reserves `excerpt` (auto-generated from content) 
   - Studio lists post titles title-cased (display only).
   - No app page errors in tested flows.
 
-## Production auth/publish pilot (in progress)
+## Production auth/publish pilot (passed)
 
-Spike branch committed at `78e7e2f`; repository `private: false` so GitHub OAuth requests `public_repo` (not full `repo`).
+Spike branch pushed to `origin/spike/nuxt-studio`; repository `private: false` so GitHub OAuth requests `public_repo` (not full `repo`).
 
 Pilot must **not** publish to `main` (workflow deploys only `main`; Studio writes commits to its configured branch). Use runtime env override for the pilot:
 
@@ -85,7 +85,7 @@ NUXT_PUBLIC_STUDIO_REPOSITORY_BRANCH=spike/nuxt-studio \
 NUXT_PUBLIC_SITE_URL=http://localhost:3000 \
 NUXT_STUDIO_AUTH_GITHUB_CLIENT_ID=<oauth-app-client-id> \
 NUXT_STUDIO_AUTH_GITHUB_CLIENT_SECRET=<oauth-app-client-secret> \
-NUXT_STUDIO_AUTH_GITHUB_MODERATORS=jalwan.waheed@gmail.com,rayyaibrahim97@gmail.com \
+NUXT_STUDIO_AUTH_GITHUB_MODERATORS=oldmanscreaming@gmail.com,jalwan.waheed@gmail.com,rayyaibrahim97@gmail.com \
 NUXT_STUDIO_AUTH_SESSION_SECRET=<random-long-secret> \
 node .output/server/index.mjs
 ```
@@ -103,11 +103,13 @@ Pilot readiness checks already verified against a production build with placehol
 - With a ≥32-char session secret, unauthenticated `/__nuxt_studio/meta` returns 404 as expected.
 - Production OAuth login verified through the real GitHub OAuth App with saved session cookies; Studio opens authenticated with user `jalwn`.
 - `studio.repository.rootDir: 'blog'` is required for this monorepo: without it Studio fetches `content/...` at repo root and logs `File not found on GitHub: content/posts/...`. With `rootDir: 'blog'`, GitHub paths resolve to `blog/content/...` and `blog/public/...`.
+- **End-to-end publish passed:** edited `lorem-ipsum-dolor-sit-amet.md` in production-mode Studio, clicked Apply formatting (canonical YAML frontmatter), went to Review, entered commit message, clicked Publish. GitHub commit `be991c2` was created on `spike/nuxt-studio` (author `jalwn <oldmanscreaming@gmail.com>`, `Co-authored-by: Nuxt Studio`), touching only `blog/content/posts/lorem-ipsum-dolor-sit-amet.md`; `main` untouched and no deploy triggered. Test edit reverted in `f182fb0`.
+- Apply formatting canonicalizes frontmatter (unquotes values, reorders keys); body and `::callout` MDC preserved.
+- Local GitHub OAuth session successfully used with GitHub account primary email `oldmanscreaming@gmail.com`; moderators list includes `oldmanscreaming@gmail.com`, `jalwan.waheed@gmail.com`, `rayyaibrahim97@gmail.com`.
 
 ## Not yet tested / open risks
 
-- Production GitHub OAuth login + publish/commit flow against real repo; Studio production auth env vars.
-- Creating/deleting/renaming documents and media deletion through Studio.
+- Creating/deleting/renaming documents and media deletion through Studio (production publish of an edit passed).
 - Studio dark-mode UI and mobile/narrow-screen experience.
 - Studio production bundle size / disabling AI or Studio in production; `$production: { studio: false }` option until auth is configured.
 - Payload 3 not browser-tested; current comparison is paper-only vs Nuxt Studio local test.
@@ -116,20 +118,19 @@ Pilot readiness checks already verified against a production build with placehol
 
 ## Recommendation
 
-**Proceed with Nuxt Studio as the CMS direction**, pending a production auth/publish pilot and resolution of the Prose workaround/R2 media setup. Core editing, custom MDC components, forms, live preview, and local file sync all work well and fit the existing Nuxt design. Keep Orchard Core live until cutover; fallback remains Payload 3 or staying on Orchard if production publishing/auth or the prose limitation proves unacceptable.
+**GO with Nuxt Studio** — production OAuth login and publish/commit flow are now verified against the real repo on `spike/nuxt-studio`. Core editing, custom MDC components, forms, live preview, local file sync, and publishing all work and fit the Nuxt design. Remaining work before cutover is operational: media storage choice (R2 vs `/public`), Yayyu GitHub collaborator account, production env/Caddy/CI, Prose workaround decision, Docker `better-sqlite3`, and docs cleanup.
 
 ## Next steps if go
 
-1. Create GitHub OAuth App; add production env vars (`client id/secret`, moderators, `NUXT_PUBLIC_SITE_URL=https://yayyu.com`) to server `.env` and Compose; verify login/publish.
+1. Add production Studio env vars (`NUXT_STUDIO_AUTH_GITHUB_CLIENT_ID`, `NUXT_STUDIO_AUTH_GITHUB_CLIENT_SECRET`, `NUXT_STUDIO_AUTH_GITHUB_MODERATORS`, 32+ char `NUXT_STUDIO_AUTH_SESSION_SECRET`, `NUXT_PUBLIC_SITE_URL=https://yayyu.com`) to server `.env` and Compose; create production OAuth callback `https://yayyu.com/__nuxt_studio/auth/github`; add Yayyu GitHub account as repo collaborator. Keep `public_repo` scope (`private: false`); switch repository branch back to `main` for cutover.
 2. Decide `/_studio` vs `/admin`; keep `admin.yayyu.com` working or redirect.
-3. Configure R2 media storage or decide to keep media in `/public` in git.
-4. Properly fix Prose component rendering (or accept native `<a>` links).
+3. Configure R2 media storage or decide to keep media in `/public` in git (test media upload + publish).
+4. Properly fix Prose component rendering (or accept native `<a>` links) and consider disabling Studio AI if unneeded.
 5. Update `blog/AGENTS.md`, `docs/architecture.md`, `docs/content-model.md`, repo AGENTS; remove CMS/Postgres from production compose/Caddy/backup/deploy scripts; ensure Docker image handles `better-sqlite3` or build without it if only build-time.
-6. Commit spike branch, review, merge, deploy; run real post creation + publish through Studio end-to-end.
+6. Merge spike branch to `main`, deploy, verify production OAuth + publish from `https://yayyu.com`; run real post creation/delete/publish end-to-end.
 
 ## Current git state
 
-- Branch `spike/nuxt-studio`; nothing committed yet.
-- Modified: `blog/package.json`, `blog/bun.lock`, `blog/nuxt.config.ts`, `blog/app/composables/*`, `blog/app/components/PostDetailView.vue`, `blog/app/pages/about.vue`, `blog/server/routes/rss.xml.ts`, `blog/server/routes/sitemap.xml.ts`, `blog/shared/types/blog.ts`; deleted `blog/server/api/*`, `blog/server/utils/orchard.ts`.
-- Untracked: `blog/content.config.ts`, `blog/content/**`, `blog/shared/utils/content.ts`, `blog/app/components/content/Callout.vue`, `docs/spike-nuxt-studio.md`.
-- Content files restored to pre-Studio-test state (no test tokens, no `public/studio-test.png`).
+- Branch `spike/nuxt-studio` pushed to `origin/spike/nuxt-studio`.
+- Key commits: `78e7e2f` spike migration, `95b5341` public_repo scope, `98b923b` `rootDir: 'blog'`, `9a03710` standard `description` field; `be991c2` production publish test, `f182fb0` revert of test edit.
+- Content files restored to clean pre-pilot state (no test tokens, no `public/studio-test.png`); local ignored `blog/.env.studio-pilot` has pilot OAuth creds (do not commit).
