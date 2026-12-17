@@ -48,7 +48,7 @@ Composables (`usePosts`, `usePost`, `useTags`, `useSite`, `useAbout`) wrap `useA
 
 Defined in `blog/content.config.ts`:
 
-- `posts` (`content/posts/*.md`): `title`, `kind` (`Essay`/`Journal`), standard `description` (used as excerpt/summary), `featured`, `showInHomeJournal`, `publishedDate` (string), `tags` (`string[]`), optional `cover`.
+- `posts` (`content/posts/*.md`): `title`, `kind` (`Essay`/`Journal`), standard `description` (used as excerpt/summary), `featured`, optional `featuredOrder` (integer pin order for Featured), `showInHomeJournal`, `publishedDate` (string), `tags` (`string[]`), optional `cover`, optional `sourceLabel`/`sourceUrl` attribution.
 - `site` (`content/site.yml`): `siteTitle`, `tagline`, `homeIntro`, `footerNote`.
 - `about` (`content/about.md`): `title`, `description`, `tagline`, `focus`, `location`, optional `portrait`, Markdown body.
 

@@ -21,9 +21,12 @@ export interface PostSummary {
   showInHomeJournal: boolean
   excerpt: string
   featured: boolean
+  featuredOrder?: number
   publishedDate: string
   cover: MediaImage | null
   tags: Tag[]
+  sourceLabel?: string
+  sourceUrl?: string
 }
 
 export interface PostDetail extends PostSummary {

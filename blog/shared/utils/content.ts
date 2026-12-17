@@ -55,6 +55,12 @@ export function mapContentToPost(doc: Record<string, any>): PostDetail {
   const kind = String(doc.kind ?? '').toLowerCase() === 'journal' ? 'journal' : 'essay'
   const words = extractText(doc.body).trim().split(/\s+/).filter(Boolean).length
   const title = String(doc.title ?? doc.stem ?? '')
+  const featuredOrderValue = doc.featuredOrder === undefined || doc.featuredOrder === null || doc.featuredOrder === ''
+    ? undefined
+    : Number(doc.featuredOrder)
+  const featuredOrder = typeof featuredOrderValue === 'number' && Number.isFinite(featuredOrderValue)
+    ? featuredOrderValue
+    : undefined
 
   return {
     id: String(doc.id ?? slug),
@@ -65,11 +71,14 @@ export function mapContentToPost(doc: Record<string, any>): PostDetail {
     showInHomeJournal: Boolean(doc.showInHomeJournal),
     excerpt: String(doc.description ?? ''),
     featured: Boolean(doc.featured),
+    featuredOrder,
     publishedDate: String(doc.publishedDate ?? ''),
     cover: typeof doc.cover === 'string' && doc.cover
       ? { url: doc.cover, alt: title }
       : null,
     tags: mapTags(doc.tags),
+    sourceLabel: typeof doc.sourceLabel === 'string' && doc.sourceLabel ? doc.sourceLabel : undefined,
+    sourceUrl: typeof doc.sourceUrl === 'string' && doc.sourceUrl ? doc.sourceUrl : undefined,
     html: '',
     markdown: '',
     body: doc.body,

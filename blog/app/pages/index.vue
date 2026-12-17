@@ -40,13 +40,26 @@ const taglineParts = computed(() => {
 const allPosts = computed(() => posts.value ?? [])
 const essays = computed(() => allPosts.value.filter(post => post.kind === 'essay'))
 
+function compareFeatured(a: typeof allPosts.value[number], b: typeof allPosts.value[number]) {
+  const orderA = a.featuredOrder ?? Number.MAX_SAFE_INTEGER
+  const orderB = b.featuredOrder ?? Number.MAX_SAFE_INTEGER
+  if (orderA !== orderB)
+    return orderA - orderB
+  return new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime()
+}
+
+const featuredPosts = computed(() =>
+  allPosts.value.filter(post => post.featured).sort(compareFeatured),
+)
+
+const leadPost = computed(() => featuredPosts.value[0] ?? essays.value[0] ?? allPosts.value[0] ?? null)
+
 const sidePosts = computed(() => {
-  const featured = allPosts.value.filter(post => post.featured)
-  const lead = featured[0] ?? essays.value[0] ?? allPosts.value[0] ?? null
+  const lead = leadPost.value
   if (!lead)
     return []
 
-  const side = featured.filter(post => post.id !== lead.id)
+  const side = featuredPosts.value.filter(post => post.id !== lead.id)
   const featuredIds = new Set(side.map(post => post.id))
   for (const essay of essays.value) {
     if (side.length >= 2)
@@ -56,12 +69,7 @@ const sidePosts = computed(() => {
     side.push(essay)
     featuredIds.add(essay.id)
   }
-  return side.slice(0, 2).sort((a, b) => new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime())
-})
-
-const leadPost = computed(() => {
-  const featured = allPosts.value.filter(post => post.featured)
-  return featured[0] ?? essays.value[0] ?? allPosts.value[0] ?? null
+  return side.slice(0, 2)
 })
 
 const featuredBlockIds = computed(() => {

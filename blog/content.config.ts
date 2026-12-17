@@ -8,10 +8,13 @@ export default defineContentConfig({
       schema: z.object({
         kind: z.enum(['Essay', 'Journal']).default('Essay'),
         featured: z.boolean().default(false),
+        featuredOrder: z.number().int().optional(),
         showInHomeJournal: z.boolean().default(false),
         publishedDate: z.string(),
         tags: z.array(z.string()).default([]),
         cover: z.string().optional(),
+        sourceLabel: z.string().optional(),
+        sourceUrl: z.string().optional(),
       }),
     }),
     site: defineCollection({

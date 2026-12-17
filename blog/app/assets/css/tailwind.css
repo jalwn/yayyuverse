@@ -246,4 +246,38 @@
   .prose-article pre code {
     @apply bg-transparent p-0;
   }
+
+  .prose-article ul.contains-task-list {
+    @apply list-none space-y-2.5 pl-0;
+  }
+
+  .prose-article li.task-list-item {
+    @apply relative list-none pl-6;
+  }
+
+  .prose-article li.task-list-item input[type='checkbox'] {
+    @apply absolute top-[0.55em] left-0 size-4 accent-primary;
+  }
+
+  .prose-article li.task-list-item:has(input[type='checkbox']:checked) {
+    @apply text-muted-foreground line-through decoration-muted-foreground/50;
+  }
+
+  .prose-article li.task-list-item > ul {
+    @apply mt-2 list-disc pl-6 no-underline;
+  }
+
+  .prose-article li:has(> del) {
+    @apply relative list-none text-muted-foreground;
+  }
+
+  .prose-article li:has(> del)::before {
+    content: '✓';
+    @apply absolute left-[-1.35rem] font-sans text-[0.85em] font-semibold text-primary;
+  }
+
+  .prose-article del,
+  .prose-article s {
+    @apply text-muted-foreground line-through decoration-muted-foreground/50;
+  }
 }

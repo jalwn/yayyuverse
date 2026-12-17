@@ -20,12 +20,15 @@ title: Lorem ipsum dolor sit amet
 kind: Essay # Essay | Journal
 description: Short summary shown on cards and article header.
 featured: true
+featuredOrder: 1 # optional; lower numbers appear first in Featured
 showInHomeJournal: false
 publishedDate: '2026-12-08T09:00:00Z'
 tags:
   - Notes
   - Reading
 cover: https://media.yayyu.com/studio/example.jpg # optional
+sourceLabel: YAYYU # optional attribution label
+sourceUrl: https://yayyu.wordpress.com/the-bucket-list/ # optional original link
 ---
 ```
 

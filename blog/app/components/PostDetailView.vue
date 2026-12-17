@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { PostDetail, PostSummary } from '~~/shared/types/blog'
-import { ArrowLeftIcon, ArrowRightIcon } from '@lucide/vue'
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from '@lucide/vue'
 
 defineProps<{
   post: PostDetail
@@ -52,6 +52,20 @@ defineProps<{
           <span aria-hidden="true" class="text-border">/</span>
           <span>{{ post.readingMinutes }} min read</span>
         </div>
+
+        <p v-if="post.sourceUrl" class="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-xs text-muted-foreground">
+          <span>Originally published on</span>
+          <a
+            :href="post.sourceUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
+          >
+            {{ post.sourceLabel || 'the original blog' }}
+            <ArrowUpRightIcon class="size-3" />
+          </a>
+          <span>on {{ formatPostDate(post.publishedDate) }}</span>
+        </p>
       </header>
 
       <figure v-if="post.cover" class="mx-auto mt-10 max-w-5xl overflow-hidden rounded-xl border border-border bg-muted">
