@@ -1,16 +1,16 @@
 ---
-title: "Lorem ipsum dolor sit amet"
-kind: "Essay"
-description: "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+title: Lorem ipsum dolor sit amet
+description: Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 featured: true
+kind: Essay
+publishedDate: '2026-12-08T09:00:00Z'
 showInHomeJournal: false
-publishedDate: "2026-12-08T09:00:00Z"
 tags:
-  - "Notes"
-  - "Reading"
+  - Notes
+  - Reading
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. R2_PROD_PUBLISH_CHECK
 
 ## Lorem ipsum dolor sit amet
 
