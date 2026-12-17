@@ -1,13 +1,13 @@
 ---
-title: "Lorem ipsum dolor sit amet"
-kind: "Journal"
-description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium."
+title: Lorem ipsum dolor sit amet
+kind: Journal
+description: Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.
 featured: true
 showInHomeJournal: false
-publishedDate: "2026-11-20T09:00:00Z"
+publishedDate: '2026-11-20T09:00:00Z'
 tags:
-  - "Notes"
-  - "Everyday"
+  - Notes
+  - Everyday
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.

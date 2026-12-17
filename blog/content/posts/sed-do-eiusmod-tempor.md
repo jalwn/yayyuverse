@@ -1,13 +1,13 @@
 ---
-title: "Sed do eiusmod tempor"
-kind: "Essay"
-description: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore."
+title: Sed do eiusmod tempor
+kind: Essay
+description: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
 featured: false
 showInHomeJournal: false
-publishedDate: "2026-11-15T09:00:00Z"
+publishedDate: '2026-11-15T09:00:00Z'
 tags:
-  - "Reading"
-  - "Ideas"
+  - Reading
+  - Ideas
 ---
 
 Sed do eiusmod tempor, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.

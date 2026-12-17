@@ -15,8 +15,9 @@
 - Chosen direction: **Concept 02 · Playful lowercase** — custom hand-built SVG lowercase letterforms (not a font), chunky rounded strokes, dotted orbit swoosh, juicy fruit planet, two orbiting moons, sparkles.
 - Implemented in `blog/app/components/logos/LogoPlayful.vue` using glyph paths from `blog/app/utils/logoGlyphs.ts`.
 - Used in header, footer, and error page. Moon orbit animation is CSS-based and disabled for `prefers-reduced-motion`.
-- Favicon (`blog/public/favicon.svg`) currently uses the planet + custom Y mark; queued to switch to the standalone fruit planet (no Y) with orbit/moons — see `docs/next-up.md`.
+- Favicon (`blog/public/favicon.svg`) uses the standalone fruit planet (no Y) with orbit + two moons on a rounded blush square (`#F2E8E3`). Raster companions: `favicon.ico` (16/32/48), `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` (180×180), linked in `nuxt.config.ts`.
 - Standalone fruit planet artwork (`PlanetArt.vue`) repeats the header planet for hero/fallback use without the Y.
+- **Social share banner:** static `blog/public/og-image.png` (1200×630, light theme) combining the playful wordmark, `NOTES BY YAYYU` eyebrow, Newsreader headline “A small universe of notes and days.” (berry italic “and days.”), subline, fruit planet with orbit/moons/sparkles, bottom rule with `yayyu.com` and “Essays · Journals · Notes”. Used as default `og:image`/`twitter:image` across pages via `app/composables/useSeo.ts`; post covers override it when present.
 - `/logo-lab` preserves the exploration concepts and light/dark/scale/animation for reference (noindex).
 
 ## Color tokens

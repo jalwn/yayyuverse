@@ -1,12 +1,12 @@
 ---
-title: "Consectetur adipiscing elit"
-kind: "Journal"
-description: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur."
+title: Consectetur adipiscing elit
+kind: Journal
+description: Nemo enim ipsam voluptatem quia voluptas sit aspernatur.
 featured: false
 showInHomeJournal: true
-publishedDate: "2026-11-10T09:00:00Z"
+publishedDate: '2026-11-10T09:00:00Z'
 tags:
-  - "Life"
+  - Life
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.

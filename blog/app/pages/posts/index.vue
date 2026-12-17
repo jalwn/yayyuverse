@@ -63,9 +63,11 @@ const description = computed(() => activeTag.value
 useSeoMeta({
   title,
   description,
-  ogTitle: title,
-  ogDescription: description,
-  ogType: 'website',
+})
+useSocialMeta({
+  title: () => title.value,
+  description: () => description.value,
+  type: 'website',
 })
 </script>
 

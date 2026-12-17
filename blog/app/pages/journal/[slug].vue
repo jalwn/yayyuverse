@@ -18,12 +18,14 @@ const related = computed(() => data.value!.related)
 useSeoMeta({
   title: () => post.value.title,
   description: () => post.value.excerpt,
-  ogTitle: () => post.value.title,
-  ogDescription: () => post.value.excerpt,
-  ogType: 'article',
-  ogImage: () => post.value.cover?.url,
   articlePublishedTime: () => post.value.publishedDate,
-  twitterCard: 'summary_large_image',
+})
+useSocialMeta({
+  title: () => post.value.title,
+  description: () => post.value.excerpt,
+  image: () => post.value.cover?.url,
+  imageAlt: () => post.value.cover?.alt,
+  type: 'article',
 })
 </script>
 

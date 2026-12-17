@@ -33,7 +33,6 @@ tags:
 ## Activities and Travel
 
 - See the new seven wonders of the world with my beautiful sister
-
   - Taj Mahal, India
   - Great Wall of China, China
   - Great Pyramid of Giza, Egypt

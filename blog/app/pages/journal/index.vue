@@ -17,9 +17,11 @@ const description = 'Short entries and little updates from the day to day.'
 useSeoMeta({
   title,
   description,
-  ogTitle: `${title} · Yayyuverse`,
-  ogDescription: description,
-  ogType: 'website',
+})
+useSocialMeta({
+  title: () => `${title} · Yayyuverse`,
+  description: () => description,
+  type: 'website',
 })
 </script>
 

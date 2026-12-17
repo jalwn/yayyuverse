@@ -11,7 +11,7 @@ Yayyuverse is Yayyu’s personal blog: “A small universe of notes and days.”
 - [Decisions](decisions.md) — key product and technical decisions
 - [Deployment](deployment.md) — VPS architecture, DNS/R2, secrets, backups, CI/CD
 - [Studio editing guide](studio-guide.md) — access, editing workflow, homepage limitations, Comark formatting, Studio quirks
-- [Next up](next-up.md) — pending work: social banner, favicon, admin UX, content cleanup, hardening
+- [Next up](next-up.md) — completed banner/favicon/content work and remaining tasks: Yayyu Studio access, optional Home fields, hardening
 - [Nuxt Studio spike](spike-nuxt-studio.md) — evaluation, pilot results, and upstream workarounds
 
 ## Quick links

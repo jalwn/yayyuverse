@@ -1,13 +1,13 @@
 ---
-title: "Quis nostrud exercitation"
-kind: "Essay"
-description: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."
+title: Quis nostrud exercitation
+kind: Essay
+description: Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.
 featured: false
 showInHomeJournal: false
-publishedDate: "2026-10-12T09:00:00Z"
+publishedDate: '2026-10-12T09:00:00Z'
 tags:
-  - "Notes"
-  - "Ideas"
+  - Notes
+  - Ideas
 ---
 
 Quis nostrud exercitation, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.

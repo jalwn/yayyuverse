@@ -106,13 +106,17 @@ const tagsWithCounts = computed(() => {
   }))
 })
 
+const socialTitle = computed(() => siteTitle.value)
+const socialDescription = computed(() => site.value?.homeIntro || site.value?.tagline || '')
+
 useSeoMeta({
-  title: siteTitle.value,
-  description: site.value?.homeIntro,
-  ogTitle: siteTitle.value,
-  ogDescription: site.value?.homeIntro,
-  ogType: 'website',
-  twitterCard: 'summary_large_image',
+  title: siteTitle,
+  description: socialDescription,
+})
+useSocialMeta({
+  title: () => socialTitle.value,
+  description: () => socialDescription.value,
+  type: 'website',
 })
 </script>
 

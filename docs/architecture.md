@@ -72,6 +72,8 @@ Defined in `blog/content.config.ts`:
 ## SEO / feeds
 
 - Page titles/descriptions via `useSeoMeta`; title template comes from `site.yml` `siteTitle`.
+- Social metadata via `app/composables/useSeo.ts` (`useSocialMeta`): default `og:image` is `{siteUrl}/og-image.png` (1200×630 PNG in `blog/public/`, type/width/height/alt) with `twitter:card=summary_large_image`; post/journal covers override it when set, otherwise the site banner is used. Pages set `og:type` (`website`, `article`, `profile`).
+- Icon metadata in `nuxt.config.ts`: `favicon.svg` (planet-only), `favicon.ico`, 16/32 PNGs, and `apple-touch-icon.png`.
 - `sitemap.xml` includes home, posts, journal, about, essays, journals, and tags.
 - `rss.xml` includes all posts with kind-appropriate links.
 - `robots.txt` uses `NUXT_PUBLIC_SITE_URL`.

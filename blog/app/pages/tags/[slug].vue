@@ -31,9 +31,11 @@ const description = computed(() => tag.value ? `Posts and journal entries tagged
 useSeoMeta({
   title,
   description,
-  ogTitle: title,
-  ogDescription: description,
-  ogType: 'website',
+})
+useSocialMeta({
+  title: () => title.value,
+  description: () => description.value,
+  type: 'website',
 })
 </script>
 

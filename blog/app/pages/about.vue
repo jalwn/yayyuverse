@@ -13,12 +13,17 @@ if (error.value || !about.value) {
 const siteTitle = computed(() => site.value?.siteTitle || 'Yayyuverse')
 const tagline = computed(() => site.value?.tagline || 'A small universe of notes and days.')
 
+const description = computed(() => about.value?.tagline || `About ${siteTitle.value}`)
+const socialTitle = computed(() => `About · ${siteTitle.value}`)
+
 useSeoMeta({
   title: 'About',
-  description: () => about.value?.tagline || `About ${siteTitle.value}`,
-  ogTitle: () => `About · ${siteTitle.value}`,
-  ogDescription: () => about.value?.tagline || `About ${siteTitle.value}`,
-  ogType: 'profile',
+  description,
+})
+useSocialMeta({
+  title: () => socialTitle.value,
+  description: () => description.value,
+  type: 'profile',
 })
 </script>
 

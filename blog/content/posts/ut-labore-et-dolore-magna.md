@@ -1,13 +1,13 @@
 ---
-title: "Ut labore et dolore magna"
-kind: "Essay"
-description: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt."
+title: Ut labore et dolore magna
+kind: Essay
+description: Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.
 featured: false
 showInHomeJournal: false
-publishedDate: "2026-10-30T09:00:00Z"
+publishedDate: '2026-10-30T09:00:00Z'
 tags:
-  - "Life"
-  - "Everyday"
+  - Life
+  - Everyday
 ---
 
 Ut labore et dolore magna, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
