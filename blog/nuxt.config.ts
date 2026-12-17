@@ -4,7 +4,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/tailwind.css'],
-  modules: ['@nuxtjs/color-mode', 'shadcn-nuxt'],
+  modules: ['@nuxt/content', '@nuxtjs/color-mode', 'shadcn-nuxt', 'nuxt-studio'],
   colorMode: {
     classSuffix: '',
     preference: 'system',
@@ -16,14 +16,33 @@ export default defineNuxtConfig({
     prefix: '',
     componentDir: '@/components/ui',
   },
+  hooks: {
+    'components:extend'(components) {
+      for (const component of components) {
+        if (component.pascalName.startsWith('Prose'))
+          component.global = false
+      }
+    },
+  },
+  studio: {
+    repository: {
+      provider: 'github',
+      owner: 'jalwn',
+      repo: 'yayyuverse',
+      branch: 'main',
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },
   runtimeConfig: {
-    cmsUrl: process.env.NUXT_CMS_URL || 'http://localhost:5050',
     public: {
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-      cmsUrl: process.env.NUXT_PUBLIC_CMS_URL || process.env.NUXT_CMS_URL || 'http://localhost:5050',
+      mdc: {
+        components: {
+          prose: false,
+        },
+      },
     },
   },
   app: {

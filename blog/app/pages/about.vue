@@ -65,7 +65,7 @@ useSeoMeta({
           {{ about.tagline }}
         </p>
 
-        <div class="prose-article mt-10 max-w-[40rem]" v-html="about?.html" />
+        <ContentRenderer v-if="about?.body" :value="about" tag="div" class="prose-article mt-10 max-w-[40rem]" />
 
         <div class="mt-12 border-t border-border pt-6">
           <p class="font-sans text-xs uppercase tracking-[0.14em] text-muted-foreground">

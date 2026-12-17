@@ -62,7 +62,7 @@ defineProps<{
         >
       </figure>
 
-      <div class="prose-article mx-auto mt-12 max-w-[42rem]" v-html="post.html" />
+      <ContentRenderer v-if="post.body" :value="post" tag="div" class="prose-article mx-auto mt-12 max-w-[42rem]" />
 
       <footer class="mx-auto mt-12 flex max-w-[42rem] flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
         <TagList :tags="post.tags" />

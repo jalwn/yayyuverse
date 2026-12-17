@@ -1,3 +1,6 @@
+import { queryCollection } from '@nuxt/content/server'
+import { mapContentToPost, mapSiteSettings, sortPostsByDate, toPostSummary } from '~~/shared/utils/content'
+
 function escapeXml(value: string): string {
   return value
     .replaceAll('&', '&amp;')
@@ -11,7 +14,12 @@ export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig()
   const siteUrl = (config.public.siteUrl || 'http://localhost:3000').replace(/\/$/, '')
 
-  const [site, posts] = await Promise.all([getSiteSettings(), getPosts()])
+  const [postDocs, siteDoc] = await Promise.all([
+    queryCollection(event, 'posts').all(),
+    queryCollection(event, 'site').first(),
+  ])
+  const posts = sortPostsByDate(postDocs.map(doc => mapContentToPost(doc as Record<string, any>))).map(toPostSummary)
+  const site = mapSiteSettings(siteDoc as Record<string, any> | null)
 
   const items = posts.map((post) => {
     const path = post.kind === 'journal' ? `/journal/${post.slug}` : `/posts/${post.slug}`

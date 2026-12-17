@@ -29,6 +29,7 @@ export interface PostSummary {
 export interface PostDetail extends PostSummary {
   html: string
   markdown: string
+  body?: unknown
   readingMinutes: number
 }
 
@@ -47,4 +48,5 @@ export interface AboutContent {
   portrait: MediaImage | null
   html: string
   markdown: string
+  body?: unknown
 }

@@ -1,7 +1,11 @@
 import type { SiteSettings } from '~~/shared/types/blog'
+import { mapSiteSettings } from '~~/shared/utils/content'
 
 export function useSite() {
-  return useAsyncData<SiteSettings>('site-settings', () => $fetch('/api/site'), {
+  return useAsyncData<SiteSettings>('site-settings', async () => {
+    const doc = await queryCollection('site').first()
+    return mapSiteSettings(doc as Record<string, any> | null)
+  }, {
     default: () => ({
       siteTitle: 'Yayyuverse',
       tagline: 'A small universe of notes and days.',
