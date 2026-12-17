@@ -56,7 +56,7 @@ Defined in `blog/content.config.ts`:
 
 ## Content selection rules
 
-- **Featured:** all posts with `featured = true` (essays or journals), newest first. Lead = first; side slots = next featured posts, filled with newest essays if needed.
+- **Featured:** all posts with `featured = true` (essays or journals), sorted by `featuredOrder` ascending (unset last), then newest first. Lead = first; side slots = next featured posts in that order, filled with newest essays if needed.
 - **Latest writing:** newest essays not already in Featured.
 - **From the journal:** journal entries with `showInHomeJournal = true`, excluding any already in Featured; hidden when empty.
 - **Topics:** tag counts across all posts; links to `/tags/[slug]`.

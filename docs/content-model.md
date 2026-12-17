@@ -38,10 +38,16 @@ sourceUrl: https://yayyu.wordpress.com/the-bucket-list/ # optional original link
 | `kind` | `Essay` or `Journal`. |
 | `description` | Short summary/excerpt. **Do not use `excerpt`:** Nuxt Content reserves/overwrites that key. |
 | `featured` | Eligible for the home Featured section (essays and journals). |
+| `featuredOrder` | Optional integer; featured posts sort by this ascending (lower = earlier), then by `publishedDate` descending. Use `1` to pin the large Featured lead. |
 | `showInHomeJournal` | Journal entries only; opt in to the home Journal section. |
 | `publishedDate` | ISO date/time string; controls ordering. |
 | `tags` | Shared topics; slugified for `/tags/[slug]`. |
 | `cover` | Optional media URL (e.g. R2 public URL). Overrides built-in default cover. |
+| `sourceLabel` / `sourceUrl` | Optional attribution for imported posts; detail pages show “Originally published on {sourceLabel} on {date}” linking to the original. |
+
+Dates render in the site timezone (`Indian/Maldives`). For completed checklist-style list items, use Markdown strikethrough (`~~done item~~`) rather than GFM task-list checkboxes — Studio’s visual editor currently parses `- [ ]` as inline Input components, while strikethrough edits cleanly and matches the original WordPress formatting.
+
+Studio may show a “Comark formatting available” banner for files not in Comark’s canonical syntax; clicking **Apply** normalizes the file once without changing content. See `docs/studio-guide.md`.
 
 The Markdown body supports standard Markdown and MDC components in `app/components/content/` (e.g. `::callout{title="..."}...::`).
 

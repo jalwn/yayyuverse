@@ -15,7 +15,7 @@
 - Chosen direction: **Concept 02 · Playful lowercase** — custom hand-built SVG lowercase letterforms (not a font), chunky rounded strokes, dotted orbit swoosh, juicy fruit planet, two orbiting moons, sparkles.
 - Implemented in `blog/app/components/logos/LogoPlayful.vue` using glyph paths from `blog/app/utils/logoGlyphs.ts`.
 - Used in header, footer, and error page. Moon orbit animation is CSS-based and disabled for `prefers-reduced-motion`.
-- Favicon (`blog/public/favicon.svg`) is the planet + custom Y mark; kept intentionally as the one planet-with-Y asset.
+- Favicon (`blog/public/favicon.svg`) currently uses the planet + custom Y mark; queued to switch to the standalone fruit planet (no Y) with orbit/moons — see `docs/next-up.md`.
 - Standalone fruit planet artwork (`PlanetArt.vue`) repeats the header planet for hero/fallback use without the Y.
 - `/logo-lab` preserves the exploration concepts and light/dark/scale/animation for reference (noindex).
 
