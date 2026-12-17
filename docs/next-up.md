@@ -29,14 +29,10 @@ Implementation notes:
 - Generate/update `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` (180×180); update `<head>` icon links in `nuxt.config.ts`.
 - Keep the header/footer wordmark unchanged.
 
-## 3. Admin / Studio access UX (planned)
+## 3. Admin / Studio access UX (resolved)
 
-- Current: `admin.yayyu.com` returns `301 → https://yayyu.com/_studio`; `/_studio` sends through GitHub OAuth and returns to `https://yayyu.com/`, where Studio should load (Studio sidebar normally auto-opens; floating button is bottom-left fallback).
-- User reported landing on yayyu.com without seeing editor. Verify with a fresh moderator login; check whether browser cached the old admin redirect or OAuth/session didn’t complete.
-- Plan improvements:
-  - Change Caddy redirect to non-permanent `302` to avoid stale browser caching.
-  - Verify/force Studio sidebar open after OAuth callback if needed (e.g. a query flag/plugin or `studio.route` flow).
-  - Document access steps in `docs/studio-guide.md` (already added) and test with a real moderator account.
+- `admin.yayyu.com` redirects `301 → https://yayyu.com/_studio`; this is intentional and working. After GitHub login, Studio may load with the sidebar collapsed — click the floating Studio button in the bottom-left (documented in `docs/studio-guide.md`).
+- No redirect change needed. Optional future polish: auto-open the sidebar after OAuth callback.
 - Yayyu still needs her GitHub collaborator account (final step): create/use account whose primary email matches moderator list (`rayyaibrahim97@gmail.com` or add correct email), add with Write access on `jalwn/yayyuverse`, verify login + publish.
 
 ## 4. Content cleanup (planned)
