@@ -3,51 +3,10 @@
 ## Prerequisites
 
 - Node.js 24+ / Bun
-- .NET 10 SDK
-- Docker with Compose
 - Git
+- Optional: Cloudflare R2 credentials for testing external media locally
 
-## Local setup from scratch
-
-### 1. Configure secrets
-
-```bash
-# repository root
-cp .env.example .env
-# edit .env and set POSTGRES_PASSWORD (etc.)
-
-cp cms/appsettings.Development.example.json cms/appsettings.Development.json
-# edit AdminPassword and DatabaseConnectionString with real local values
-```
-
-`cms/appsettings.Development.json` is gitignored. Production uses `cms/appsettings.Production.json` (also gitignored, created on the server).
-
-### 2. Start PostgreSQL
-
-```bash
-docker compose up -d postgres
-docker compose ps
-```
-
-### 3. Start Orchard Core CMS
-
-```bash
-cd cms
-ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=http://localhost:5050 dotnet run --no-launch-profile
-```
-
-Open http://localhost:5050. On first run, complete the setup wizard:
-
-- Database: PostgreSQL with the connection string from `appsettings.Development.json`
-- Recipe: **Yayyu Blog** (`YayyuBlog`)
-- Timezone: `Indian/Maldives`
-- Admin credentials: whatever you set locally
-
-The recipe creates the content types, permissions (`ExecuteGraphQL` on `Anonymous`), taxonomy, site settings, About page, and lorem seed posts.
-
-> AutoSetup configuration exists in appsettings, but the setup wizard + recipe is the reliable local path.
-
-### 4. Start the Nuxt blog
+## Local setup
 
 ```bash
 cd blog
@@ -55,23 +14,34 @@ bun install
 bun run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. Local Nuxt Studio opens from the floating button in the bottom-left corner; dev mode needs no OAuth and edits files under `blog/content/` directly.
+
+### Optional: test R2 media locally
+
+Create an ignored `blog/.env` (or source your ignored `blog/.env.r2` before starting dev):
+
+```bash
+S3_ACCESS_KEY_ID=...
+S3_SECRET_ACCESS_KEY=...
+S3_BUCKET=yayyu-media
+S3_REGION=auto
+S3_ENDPOINT=https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+NUXT_PUBLIC_STUDIO_MEDIA_PUBLIC_URL=https://media.yayyu.com
+```
+
+Without S3 env vars, `@nuxthub/core` metadata still enables Studio external media mode, but `modules/r2-blob.ts` falls back to the local filesystem driver at `.data/blob` so local development works without cloud credentials. `blog/.data` is gitignored.
+
+### Optional: production-mode Studio locally
+
+The pilot env file `blog/.env.studio-pilot` is ignored and contains OAuth settings plus `NUXT_PUBLIC_STUDIO_REPOSITORY_BRANCH=spike/nuxt-studio` for branch-safe testing. Run a built server with `set -a; source .env.studio-pilot; source .env.r2; set +a; node .output/server/index.mjs` and sign in with a moderator GitHub account. Local OAuth callback must be registered as `http://localhost:3000/__nuxt_studio/auth/github`.
 
 ## Everyday commands
 
 A `justfile` wraps frequent commands (`just --list`).
 
 ```bash
-# CMS
-cd cms
-ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=http://localhost:5050 dotnet run --no-launch-profile
-
-# Blog
 cd blog
 bun run dev
-
-# Verification
-cd blog
 npx nuxi typecheck
 bun run build
 ```
@@ -80,31 +50,23 @@ bun run build
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `NUXT_CMS_URL` | `http://localhost:5050` | Server-side GraphQL base |
-| `NUXT_PUBLIC_CMS_URL` | fallback to `NUXT_CMS_URL` | Browser media base URL |
-| `NUXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Canonical sitemap/RSS/robots URL |
+| `NUXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Canonical sitemap/RSS/robots URL (`https://yayyu.com` in production) |
+| `NUXT_STUDIO_AUTH_GITHUB_CLIENT_ID` / `_SECRET` | — | Production GitHub OAuth App |
+| `NUXT_STUDIO_AUTH_GITHUB_MODERATORS` | — | Comma-separated allowed GitHub emails |
+| `NUXT_STUDIO_AUTH_SESSION_SECRET` | derived if absent | Studio session sealing; use ≥32 random chars in production |
+| `NUXT_PUBLIC_STUDIO_REPOSITORY_BRANCH` | `main` | Runtime branch override for pilot/staging only |
+| `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT` | — | R2 S3 API for NuxtHub Blob |
+| `NUXT_PUBLIC_STUDIO_MEDIA_PUBLIC_URL` | — | Public media base URL |
 
-## Resetting local CMS data
+## Editing content
 
-Use when recipe changes need a clean seed (only for local data):
+Content lives in `blog/content/` (see `docs/content-model.md`):
 
-```bash
-# stop CMS process listening on :5050
-docker compose down -v
-docker compose up -d postgres
-rm -rf cms/App_Data
-# restart CMS and run setup wizard with YayyuBlog recipe
-```
+- `content/posts/*.md` — essays and journals
+- `content/site.yml` — site settings
+- `content/about.md` — About page
 
-## Verifying GraphQL
-
-```bash
-curl -s -X POST http://localhost:5050/api/graphql \
-  -H 'Content-Type: application/json' \
-  -d '{"query":"{ siteSettings { siteTitle tagline } post { displayText kind showInHomeJournal featured } }"}'
-```
-
-Endpoint: `http://localhost:5050/api/graphql`. Public frontend access requires `ExecuteGraphQL` permission on `Anonymous` (granted by the recipe).
+Use Studio locally or edit files directly. Studio can create/rename/delete files; publishing is production-only.
 
 ## Smoke checks
 
@@ -116,10 +78,19 @@ After frontend changes, verify:
 - No hydration warnings or console errors
 - `/logo-lab` remains no-index
 
+## Known warnings/workarounds
+
+- **NuxtHub database warning** (`NuxtHub dedected but the database is not enabled`): expected. Nuxt Content selects a NuxtHub preset when `@nuxthub/core` is installed, but we only use blob storage; Nuxt Content uses local SQLite. NuxtHub DB is not needed.
+- **Prose components:** global `Prose*` components fail the Nuxt 4.7.1 build; we render native HTML tags instead (`public.mdc.components.prose = false`). Markdown internal links use native `<a>`.
+- **R2 credentials:** `modules/r2-blob.ts` makes the NuxtHub S3 driver read `S3_*` at runtime instead of baking values at build time.
+- **Studio external media:** `app/plugins/studio-media-public-url.client.ts` fixes Studio #597 by restoring public URLs on media list items.
+- **nuxt-studio production auth warning** in builds without auth env is expected; runtime env vars still work.
+- **Docker/Node runtime `bun:` import error:** `content.experimental.sqliteConnector: 'better-sqlite3'` is set in `nuxt.config.ts` so building with Bun does not embed Bun’s SQLite adapter into the Node server bundle.
+
 ## Troubleshooting
 
-- **Vue compiler error “No fs option provided to compileScript”**: ensure `typescript` is 5.9.x, not 7.x (TypeScript 7 breaks `@vue/compiler-sfc` imported-type resolution).
-- **Port 5050/3000 already in use**: stop the previous process (`lsof -ti:5050`, etc.).
-- **Orchard setup loop / no recipe**: check `appsettings.Development.json` was created from the example and `cms/Recipes/yayyu.recipe.json` exists; `DatabaseProvider` value must be `Postgres`.
-- **GraphQL 401**: ensure recipe `Roles` step ran or grant `ExecuteGraphQL` to `Anonymous` in Orchard admin.
-- **CMS errors**: check `/tmp/yayyu-cms.log` or `cms/App_Data/logs/` (local logs).
+- **Vue compiler error “No fs option provided to compileScript”**: keep `typescript` at 5.9.x, not 7.x.
+- **Port 3000 in use**: stop the previous process (`lsof -ti:3000`).
+- **Media uploads in dev fail**: check `S3_*` env vars in your shell/`.env`; without them local filesystem fallback under `.data/blob` is used.
+- **Studio shows Conflict Detected**: the raw GitHub file differs from the built content database; rebuild/pull latest `main` and ensure custom fields do not collide with reserved names like `excerpt`.
+- **Legacy Orchard Core**: `cms/` and `docker-compose.yml` are archived for rollback only; see `cms/AGENTS.md`.

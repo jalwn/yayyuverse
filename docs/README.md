@@ -1,20 +1,23 @@
 # Yayyuverse Documentation
 
-Yayyuverse is Yayyu’s personal blog: “A small universe of notes and days.” It combines long-form essays, short journal entries, and an About page, all editable through Orchard Core CMS.
+Yayyuverse is Yayyu’s personal blog: “A small universe of notes and days.” It combines long-form essays, short journal entries, and an About page, edited through Nuxt Studio and stored as Markdown/YAML in Git.
 
 ## Guides
 
-- [Architecture](architecture.md) — how Nuxt, Orchard Core, GraphQL, and PostgreSQL fit together
-- [Content model](content-model.md) — CMS types, fields, home-page rules, and authoring workflow
+- [Architecture](architecture.md) — Nuxt 4, Nuxt Content, Nuxt Studio, Cloudflare R2, and deployment flow
+- [Content model](content-model.md) — content files, fields, home-page rules, and authoring workflow
 - [Design system](design-system.md) — brand, colors, contrast, typography, components, logo, and artwork
-- [Development](development.md) — local setup, commands, reset steps, and troubleshooting
+- [Development](development.md) — local setup, commands, and troubleshooting
 - [Decisions](decisions.md) — key product and technical decisions
-- [Deployment](deployment.md) — VPS architecture, secrets, backups, CI/CD
+- [Deployment](deployment.md) — VPS architecture, DNS/R2, secrets, backups, CI/CD
+- [Nuxt Studio spike](spike-nuxt-studio.md) — evaluation, pilot results, and upstream workarounds
 
 ## Quick links
 
-- Blog app: `blog/` (Nuxt 4 SSR)
-- CMS app: `cms/` (Orchard Core 3.0.1 / .NET 10)
-- Database: `docker-compose.yml` (PostgreSQL `latest`)
-- Agent instructions: root `AGENTS.md`, `blog/AGENTS.md`, `cms/AGENTS.md`
+- Blog app: `blog/` (Nuxt 4 SSR + Nuxt Content + Nuxt Studio)
+- Editable content: `blog/content/` (`posts/*.md`, `site.yml`, `about.md`)
+- Production editor: https://yayyu.com/_studio
+- Media: Cloudflare R2 bucket `yayyu-media`, served at https://media.yayyu.com
+- Legacy CMS source (archived for rollback): `cms/` (Orchard Core 3.0.1 / .NET 10)
+- Agent instructions: root `AGENTS.md`, `blog/AGENTS.md`, legacy `cms/AGENTS.md`
 - Logo comparison sandbox: `/logo-lab` (no-index)

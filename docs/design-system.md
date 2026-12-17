@@ -7,7 +7,7 @@
 - **Hero eyebrow:** Notes by Yayyu
 - **Home intro:** I'm Yayyu. This is my little corner of the internet for notes, journals, and whatever I'm currently curious about.
 - **Lore:** Babaa to Rayaa and Rayyan; the two orbiting moons in the About planet represent them.
-- **Location:** Malé, Maldives (CMS timezone `Indian/Maldives`)
+- **Location:** Malé, Maldives (site timezone `Indian/Maldives`)
 - **Voice:** warm, thoughtful, personal, not limited to public policy; essays + journals + everyday notes.
 
 ## Logo
@@ -88,11 +88,12 @@ Use `--border` for decorative hairlines and `--control` for buttons/pills/inputs
 
 - **shadcn-vue primitives** (`app/components/ui/`): Button, Badge, Card, Separator, Sheet, Skeleton, Pagination, Breadcrumb, AspectRatio, Avatar, DropdownMenu, Tooltip.
 - **Custom editorial components:** `SiteHeader`, `SiteFooter`, `FeaturedStory`, `PostCard`, `PostCardCompact`, `JournalCard`, `PostMeta`, `TagList`, `SectionHeading`, `BlogPagination`, `EmptyState`, `PostDetailView`, `DefaultCover`, `PlanetArt`, `AboutPlanet`.
+- **MDC content component:** `components/content/Callout.vue` (optional callout block in Markdown via `::callout`).
 - **Logo components:** `logos/LogoPlayful`, `logos/LogoOrbit`, `logos/LogoBadge`, `logos/LogoMonogram` (lab/reference).
 
 ## Artwork & motion
 
-- Fruit-planet illustrations live in the site design, not as seed CMS post covers:
+- Fruit-planet illustrations live in the site design, not as seed post covers:
   - Hero: standalone `PlanetArt` aligned with the headline row (hidden on very small screens)
   - About fallback: `AboutPlanet` with labeled moons
   - Default post covers: `DefaultCover` 5 deterministic SVG variants

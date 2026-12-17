@@ -1,89 +1,88 @@
 # Deployment
 
-Production runs on a single Ubuntu VPS using Docker Compose and Caddy.
+Production runs on a single Ubuntu VPS using Docker Compose (`blog` + `caddy`) and Cloudflare DNS.
 
 ## Current production
 
 - Domain: https://yayyu.com (www redirects to apex)
-- Admin: https://admin.yayyu.com (redirects `/` to `/Admin`, then Orchard login)
+- Editor: https://yayyu.com/_studio (GitHub OAuth; moderators only)
+- `admin.yayyu.com` → redirects to https://yayyu.com/_studio
+- Media: Cloudflare R2 bucket `yayyu-media`, public URL https://media.yayyu.com
 - VPS: Hostinger `189.31.81.19`, Ubuntu 26.04 LTS, timezone `Indian/Maldives`
 - Local SSH alias: `ssh hostinger-yayyu`
 - App directory: `/opt/yayyuverse`
-- Repository: `https://github.com/jalwn/yayyuverse.git` (public)
-- Compose files:
-  - `docker-compose.yml` — default/local PostgreSQL only
-  - `docker-compose.production.yml` — `postgres`, `cms`, `blog`, `caddy`
+- Repository: `https://github.com/jalwn/yayyuverse.git` (public, deploys from `main`)
+- Compose file: `docker-compose.production.yml` (`blog`, `caddy`)
 - Caddyfile: `deploy/Caddyfile`
-- Dockerfiles: `blog/Dockerfile`, `cms/Dockerfile`
+- Dockerfile: `blog/Dockerfile` (Bun build → Node 24 slim runtime)
 
 ## Architecture
 
 ```text
 Internet
   ├── yayyu.com / www.yayyu.com ──► Caddy ──► Nuxt SSR (blog:3000)
-  │                                  └─────► /media/* ──► Orchard Core (cms:5050)
-  └── admin.yayyu.com ───────────► Caddy ──► Orchard Core admin (cms:5050)
+  ├── admin.yayyu.com ───────────► Caddy ──► redirect to /_studio
+  └── media.yayyu.com ───────────► Cloudflare R2 (custom domain)
 
 Docker internal network:
-  blog ──► cms ──► postgres
+  caddy ──► blog
 ```
 
 Caddy automatically issues/renews Let's Encrypt certificates. `www.yayyu.com` permanently redirects to `https://yayyu.com`.
 
-## DNS (Porkbun / Cloudflare DNS)
+## DNS (Cloudflare)
 
-| Host | Type | Value |
-| --- | --- | --- |
-| `@` (`yayyu.com`) | A | `189.31.81.19` |
-| `www` | A | `189.31.81.19` |
-| `admin` | A | `189.31.81.19` |
+Nameservers: `elinore.ns.cloudflare.com`, `george.ns.cloudflare.com`.
+
+| Host | Type | Value | Proxy |
+| --- | --- | --- | --- |
+| `@` (`yayyu.com`) | A | `189.31.81.19` | DNS only |
+| `www` | A | `189.31.81.19` | DNS only |
+| `admin` | A | `189.31.81.19` | DNS only |
+| `media` | R2 custom domain | R2 bucket `yayyu-media` | Proxied by R2 |
+| `@` | MX | `fwd1.porkbun.com` (10), `fwd2.porkbun.com` (20) | DNS only |
+| `@` | TXT | `v=spf1 include:_spf.porkbun.com ~all` | DNS only |
 
 ## Server secrets (never in Git)
 
 | Path | Contents |
 | --- | --- |
-| `/opt/yayyuverse/.env` | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` |
-| `/opt/yayyuverse/cms/appsettings.Production.json` | Production Orchard config, DB connection string, initial admin credentials |
-| `/root/yayyuverse-admin-credentials.txt` | Generated admin usernames/passwords (root-only) |
+| `/opt/yayyuverse/.env` | Studio OAuth (`NUXT_STUDIO_AUTH_GITHUB_CLIENT_ID`, `_SECRET`, `_MODERATORS`, `_SESSION_SECRET`), R2 (`S3_*`, `NUXT_PUBLIC_STUDIO_MEDIA_PUBLIC_URL`), `NUXT_PUBLIC_SITE_URL`; legacy `POSTGRES_*` retained for rollback |
+| `/opt/yayyuverse/.env.pre-studio.bak` | Pre-cutover server env backup (root-only) |
+| `/root/yayyuverse-admin-credentials.txt` | Legacy Orchard admin credentials (root-only) |
+| `/opt/yayyuverse/cms/appsettings.Production.json` | Legacy Orchard config (archived, root-only) |
 
-Committed `cms/appsettings.json` contains dummy placeholders only. Local dev secrets live in ignored `cms/appsettings.Development.json`.
+`NUXT_STUDIO_AUTH_GITHUB_MODERATORS` currently contains `oldmanscreaming@gmail.com,jalwan.waheed@gmail.com,rayyaibrahim97@gmail.com`. `NUXT_STUDIO_AUTH_SESSION_SECRET` must be at least 32 characters.
 
-Retrieve admin credentials on the server:
-
-```bash
-ssh hostinger-yayyu 'cat /root/yayyuverse-admin-credentials.txt'
-```
-
-## Admin accounts
-
-- **Yayyu** — `rayyaibrahim97@gmail.com` — Administrator / SuperUser
-- **Jalwan** — `jalwan.waheed@gmail.com` — Administrator
-
-Both accounts are created and confirmed in Orchard. Passwords are generated and stored in `/root/yayyuverse-admin-credentials.txt`.
+GitHub OAuth App callback URL: `https://yayyu.com/__nuxt_studio/auth/github`.
 
 ## Persistent volumes
 
-- `yayyuverse_pgdata` — PostgreSQL data
-- `yayyuverse_cms_app_data` — Orchard `App_Data`
-- `yayyuverse_cms_media` — uploaded media (`/app/wwwroot/media`)
-- `yayyuverse_cms_keys` — ASP.NET DataProtection keys (`/root/.aspnet/DataProtection-Keys`)
+Active:
+
 - `yayyuverse_caddy_data`, `yayyuverse_caddy_config` — TLS certs/config
 
-Never run `docker compose -f docker-compose.production.yml down -v` in production — it deletes volumes.
+Legacy (retained for rollback, not mounted by production Compose):
 
-## Server provisioning summary (completed)
+- `yayyuverse_pgdata` — legacy PostgreSQL data
+- `yayyuverse_cms_app_data`, `yayyuverse_cms_media`, `yayyuverse_cms_keys` — legacy Orchard data/media/keys
 
-1. Installed Docker Engine, Compose v2, BuildKit, `just`, and UFW.
-2. Set timezone to `Indian/Maldives`.
-3. Created `/opt/yayyuverse` with production Compose/Caddy/Dockerfiles/justfile.
-4. Created server-only `.env` and `cms/appsettings.Production.json` with generated secrets.
-5. Built images on the VPS and started `postgres`, `cms`, `blog`, `caddy`.
-6. Completed Orchard setup with `YayyuBlog` recipe (timezone `Indian/Maldives`, admin `yayyu`).
-7. Created Jalwan admin account.
-8. Enabled UFW (22/80/443 only), hardened SSH to key-only login, verified a fresh SSH connection.
-9. Configured and tested daily backups + cron.
+Never run `docker compose -f docker-compose.production.yml down -v` in production — it deletes the active volumes.
 
 ## Deploying changes
+
+1. Content changes: publish in Nuxt Studio at https://yayyu.com/_studio (commits to `main`) or push to `main`.
+2. Code changes: merge/push to `main`.
+3. GitHub Actions runs typecheck + build and then SSHes to the VPS (`deploy` forced command).
+
+`deploy/deploy.sh` runs on the server:
+
+1. `git pull --ff-only origin main`
+2. `docker compose -f docker-compose.production.yml build`
+3. `docker compose -f docker-compose.production.yml up -d --remove-orphans`
+4. `docker image prune -f`
+
+> `/opt/yayyuverse` tracks `origin/main`; ignored server files (`.env`, legacy `cms/appsettings.Production.json`, `.env.pre-studio.bak`) are preserved across pulls.
 
 Manual deploy from local machine:
 
@@ -93,47 +92,18 @@ just deploy
 # or: ssh hostinger-yayyu 'cd /opt/yayyuverse && just prod-deploy'
 ```
 
-`just prod-deploy` runs `deploy/deploy.sh` on the server:
+## Content and media backups
 
-1. `git pull --ff-only`
-2. `docker compose -f docker-compose.production.yml build`
-3. `docker compose -f docker-compose.production.yml up -d --remove-orphans`
-4. `docker image prune -f`
+- **Content**: versioned in Git (`blog/content/`); GitHub is the source of truth.
+- **Media**: Cloudflare R2 bucket `yayyu-media` (no VPS backup needed; keep R2 credentials secure).
+- **Server config**: `/opt/yayyuverse/.env` (root-only, not in Git).
 
-> `/opt/yayyuverse` is now a Git checkout tracking `origin/main`; ignored server files (`.env`, `cms/appsettings.Production.json`) are preserved across pulls.
+`deploy/backup.sh` (daily cron at 03:00 Maldives, log `/var/log/yayyuverse-backup.log`) now backs up:
 
-## Useful just recipes
+- Caddy data and config volumes
+- Server `.env`
 
-```bash
-just --list
-
-# local
-just db-up
-just db-down
-just db-logs
-just cms
-just blog
-just check
-
-# production (run on VPS or via local SSH shortcuts)
-just deploy
-just backup
-just ssh
-just prod-logs
-just prod-restart
-just prod-up
-just prod-down
-just prod-deploy
-just prod-backup
-```
-
-## Backups
-
-- Script: `/opt/yayyuverse/deploy/backup.sh`
-- Destination: `/var/backups/yayyuverse` (root-only, outside repo)
-- Contents: gzipped `pg_dump`, `App_Data` tar.gz, media tar.gz
-- Retention: deletes files older than 14 days (`find ... -mtime +14 -delete`)
-- Daily cron: `/etc/cron.d/yayyuverse-backup` at `03:00` server time (Maldives), log at `/var/log/yayyuverse-backup.log`
+Destination `/var/backups/yayyuverse` (root-only), 14-day retention. Legacy Orchard/Postgres backup archives from before cutover remain until pruned by retention; they are not actively produced anymore.
 
 Manual backup:
 
@@ -143,41 +113,32 @@ ssh hostinger-yayyu '/opt/yayyuverse/deploy/backup.sh'
 just backup
 ```
 
-Backups contain `App_Data` and DB data (which include configuration/secrets), so keep backup directory restricted; offsite encrypted backup can be added later.
+Backups include server secrets; keep the backup directory restricted.
+
+## Rollback
+
+Legacy Orchard source (`cms/`) and volumes are kept, and `.env.pre-studio.bak` preserves pre-cutover env. If needed, restore the previous Compose/Caddy files from Git history and start the `postgres`/`cms` services again; do not delete legacy volumes until the new setup has been stable.
 
 ## Security
 
 - UFW allows only 22/tcp, 80/tcp, 443/tcp, 443/udp
 - SSH: `PasswordAuthentication no`, `PermitRootLogin prohibit-password`, key-only login
-- PostgreSQL not published to host
-- CMS port `5050` bound to `127.0.0.1` only for local admin/debugging; public admin via `admin.yayyu.com`
+- No PostgreSQL/Orchard containers or port 5050 in production Compose
+- Studio access restricted by GitHub OAuth + moderator email allowlist; OAuth requests `public_repo`
+- R2 API token is scoped to `yayyu-media` with Object Read & Write
 - No production secrets in Git
 
 ## CI/CD (GitHub Actions)
 
-Workflow: `.github/workflows/deploy.yml` runs on push to `main` (or manual dispatch):
+Workflow `.github/workflows/deploy.yml` runs on push to `main` (or manual dispatch):
 
 1. Checkout + Bun install
 2. `npx nuxi typecheck`
 3. `bun run build`
-4. SSH to VPS with a dedicated GitHub Actions deploy key stored in repo Secrets and run the deploy script
+4. SSH to VPS with `VPS_HOST`/`VPS_USER`/`VPS_SSH_PRIVATE_KEY` from GitHub Environment `production` and run the forced deploy script.
 
-**Required GitHub Environment Secrets** — environment name `production` (Settings → Environments → production, or add to Repository secrets if preferred). The workflow's `deploy` job declares `environment: production`:
+The check job builds without production secrets: `blog/modules/r2-blob.ts` provides a local filesystem fallback for prerender/CI, while runtime containers read R2 credentials from server `.env`.
 
-| Secret | Value |
-| --- | --- |
-| `VPS_HOST` | `189.31.81.19` |
-| `VPS_USER` | `root` |
-| `VPS_SSH_PRIVATE_KEY` | contents of local `~/.ssh/id_ed25519_github_actions` (private key; never commit) |
+## Adding Yayyu as editor
 
-The matching public key `~/.ssh/id_ed25519_github_actions.pub` is installed on the VPS in `/root/.ssh/authorized_keys` with a forced command that only runs `/opt/yayyuverse/deploy/deploy.sh` (plus forwarding disabled). Server credentials stay in encrypted GitHub secrets; logs/output don't reveal them. The workflow was verified end-to-end with a successful run on `main`.
-
-First-time GitHub setup:
-
-```bash
-# local repo already has origin configured
-git push -u origin main
-# then add the three secrets in GitHub UI (copy private key from cat ~/.ssh/id_ed25519_github_actions)
-```
-
-After that, pushing to `main` automatically typechecks/builds and deploys.
+Final step: Yayyu creates/uses her GitHub account (primary email must match a moderator email such as `rayyaibrahim97@gmail.com`) and is added as a collaborator with Write access on `jalwn/yayyuverse`. She can then sign in at https://yayyu.com/_studio and publish.

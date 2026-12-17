@@ -1,39 +1,6 @@
 name: yayyuverse
 
 services:
-  postgres:
-    image: postgres:latest
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    volumes:
-      - pgdata:/var/lib/postgresql
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
-      interval: 5s
-      timeout: 5s
-      retries: 12
-
-  cms:
-    build:
-      context: ./cms
-    restart: unless-stopped
-    environment:
-      ASPNETCORE_ENVIRONMENT: Production
-      ASPNETCORE_URLS: http://+:5050
-    depends_on:
-      postgres:
-        condition: service_healthy
-    volumes:
-      - cms_app_data:/app/App_Data
-      - cms_media:/app/wwwroot/media
-      - cms_keys:/root/.aspnet/DataProtection-Keys
-      - ./cms/appsettings.Production.json:/app/appsettings.Production.json:ro
-    ports:
-      - "127.0.0.1:5050:5050"
-
   blog:
     build:
       context: ./blog
@@ -42,11 +9,17 @@ services:
       NODE_ENV: production
       HOST: 0.0.0.0
       PORT: 3000
-      NUXT_CMS_URL: http://cms:5050
-      NUXT_PUBLIC_CMS_URL: https://yayyu.com
-      NUXT_PUBLIC_SITE_URL: https://yayyu.com
-    depends_on:
-      - cms
+      NUXT_PUBLIC_SITE_URL: ${NUXT_PUBLIC_SITE_URL}
+      NUXT_PUBLIC_STUDIO_MEDIA_PUBLIC_URL: ${NUXT_PUBLIC_STUDIO_MEDIA_PUBLIC_URL}
+      NUXT_STUDIO_AUTH_GITHUB_CLIENT_ID: ${NUXT_STUDIO_AUTH_GITHUB_CLIENT_ID}
+      NUXT_STUDIO_AUTH_GITHUB_CLIENT_SECRET: ${NUXT_STUDIO_AUTH_GITHUB_CLIENT_SECRET}
+      NUXT_STUDIO_AUTH_GITHUB_MODERATORS: ${NUXT_STUDIO_AUTH_GITHUB_MODERATORS}
+      NUXT_STUDIO_AUTH_SESSION_SECRET: ${NUXT_STUDIO_AUTH_SESSION_SECRET}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY}
+      S3_BUCKET: ${S3_BUCKET}
+      S3_REGION: ${S3_REGION}
+      S3_ENDPOINT: ${S3_ENDPOINT}
     expose:
       - "3000"
 
@@ -63,12 +36,7 @@ services:
       - caddy_config:/config
     depends_on:
       - blog
-      - cms
 
 volumes:
-  pgdata:
-  cms_app_data:
-  cms_media:
-  cms_keys:
   caddy_data:
   caddy_config:

@@ -42,6 +42,11 @@ export default defineNuxtConfig({
       }
     },
   },
+  content: {
+    experimental: {
+      sqliteConnector: 'better-sqlite3',
+    },
+  },
   hub: {
     blob: true,
   },

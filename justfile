@@ -2,18 +2,6 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 
 # Local development
 
-db-up:
-    docker compose up -d postgres
-
-db-down:
-    docker compose down
-
-db-logs:
-    docker compose logs -f postgres
-
-cms:
-    cd cms && ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=http://localhost:5050 dotnet run --no-launch-profile
-
 blog:
     cd blog && bun run dev
 

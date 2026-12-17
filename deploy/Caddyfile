@@ -2,12 +2,7 @@
 
 yayyu.com {
 	encode zstd gzip
-	handle /media/* {
-		reverse_proxy cms:5050
-	}
-	handle {
-		reverse_proxy blog:3000
-	}
+	reverse_proxy blog:3000
 }
 
 www.yayyu.com {
@@ -15,8 +10,5 @@ www.yayyu.com {
 }
 
 admin.yayyu.com {
-	encode zstd gzip
-	@root path /
-	redir @root /Admin 302
-	reverse_proxy cms:5050
+	redir https://yayyu.com/_studio permanent
 }

@@ -1,4 +1,6 @@
-# CMS Agent Guide (`cms/`)
+# CMS Agent Guide (`cms/`) — LEGACY / ARCHIVED
+
+> Archived 2026-12: production now uses Nuxt Content + Nuxt Studio (`blog/content/`, https://yayyu.com/_studio). This Orchard Core source is retained only for rollback/history; do not add new features here.
 
 Orchard Core 3.0.1 headless CMS on .NET 10 (`net10.0`) using PostgreSQL via `YesSql.Provider.PostgreSql`, exposed through GraphQL.
 
