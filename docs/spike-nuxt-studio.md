@@ -94,7 +94,7 @@ GitHub OAuth App settings (created by Jalwan at `https://github.com/settings/app
 OAuth flow notes: Studio uses `/login/oauth/authorize` and `/login/oauth/access_token`; scopes requested are `user:email public_repo` (because repo is public and `private: false`). Moderators are matched against the GitHub account email (`user:email` primary email is fetched if `user.email` is null). Local callback uses port 3000; for the pilot on port 3001, either run on 3000 or register a second callback URL. `studio.auth.sessionSecret` can also be supplied as `NUXT_STUDIO_AUTH_SESSION_SECRET` and **must be at least 32 characters** (otherwise Studio session sealing throws `Password string too short` and `/__nuxt_studio/*` returns 500). Without it Studio derives an MD5 secret from credentials.
 
 Pilot readiness checks already verified against a production build with placeholder OAuth creds:
-- `/studio` → `/__nuxt_studio/auth/github` → GitHub authorize URL with `redirect_uri=http://localhost:3000/__nuxt_studio/auth/github` and `scope=user:email public_repo`.
+- `/_studio` → `/__nuxt_studio/auth/github` → GitHub authorize URL with `redirect_uri=http://localhost:3000/__nuxt_studio/auth/github` and `scope=user:email public_repo`.
 - `NUXT_PUBLIC_STUDIO_REPOSITORY_BRANCH=spike/nuxt-studio` is applied at runtime (confirmed in built page payload), so pilot publishes stay off `main`.
 - With a ≥32-char session secret, unauthenticated `/__nuxt_studio/meta` returns 404 as expected.
 - Blocked on: creating the real GitHub OAuth App and supplying client ID/secret (interactive GitHub UI step).
