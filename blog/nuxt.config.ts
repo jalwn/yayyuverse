@@ -30,6 +30,7 @@ export default defineNuxtConfig({
       owner: 'jalwn',
       repo: 'yayyuverse',
       branch: 'main',
+      rootDir: 'blog',
       private: false,
     },
   },

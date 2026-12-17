@@ -97,7 +97,8 @@ Pilot readiness checks already verified against a production build with placehol
 - `/_studio` → `/__nuxt_studio/auth/github` → GitHub authorize URL with `redirect_uri=http://localhost:3000/__nuxt_studio/auth/github` and `scope=user:email public_repo`.
 - `NUXT_PUBLIC_STUDIO_REPOSITORY_BRANCH=spike/nuxt-studio` is applied at runtime (confirmed in built page payload), so pilot publishes stay off `main`.
 - With a ≥32-char session secret, unauthenticated `/__nuxt_studio/meta` returns 404 as expected.
-- Blocked on: creating the real GitHub OAuth App and supplying client ID/secret (interactive GitHub UI step).
+- Production OAuth login verified through the real GitHub OAuth App with saved session cookies; Studio opens authenticated with user `jalwn`.
+- `studio.repository.rootDir: 'blog'` is required for this monorepo: without it Studio fetches `content/...` at repo root and logs `File not found on GitHub: content/posts/...`. With `rootDir: 'blog'`, GitHub paths resolve to `blog/content/...` and `blog/public/...`.
 
 ## Not yet tested / open risks
 
