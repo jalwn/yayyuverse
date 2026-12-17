@@ -67,6 +67,38 @@ Consequences: headings/anchors/paragraphs/blockquotes styled normally; `ProseA` 
   - Studio lists post titles title-cased (display only).
   - No app page errors in tested flows.
 
+## Production auth/publish pilot (in progress)
+
+Spike branch committed at `78e7e2f`; repository `private: false` so GitHub OAuth requests `public_repo` (not full `repo`).
+
+Pilot must **not** publish to `main` (workflow deploys only `main`; Studio writes commits to its configured branch). Use runtime env override for the pilot:
+
+```bash
+# local production-mode preview
+cd blog
+bun run build
+NUXT_PUBLIC_STUDIO_REPOSITORY_BRANCH=spike/nuxt-studio \
+NUXT_PUBLIC_SITE_URL=http://localhost:3000 \
+NUXT_STUDIO_AUTH_GITHUB_CLIENT_ID=<oauth-app-client-id> \
+NUXT_STUDIO_AUTH_GITHUB_CLIENT_SECRET=<oauth-app-client-secret> \
+NUXT_STUDIO_AUTH_GITHUB_MODERATORS=jalwan.waheed@gmail.com,rayyaibrahim97@gmail.com \
+NUXT_STUDIO_AUTH_SESSION_SECRET=<random-long-secret> \
+node .output/server/index.mjs
+```
+
+GitHub OAuth App settings (created by Jalwan at `https://github.com/settings/applications/new`):
+- Homepage URL: `https://yayyu.com` (or `http://localhost:3000` for local pilot)
+- Authorization callback URL for local pilot: `http://localhost:3000/__nuxt_studio/auth/github`
+- Production callback URL: `https://yayyu.com/__nuxt_studio/auth/github`
+
+OAuth flow notes: Studio uses `/login/oauth/authorize` and `/login/oauth/access_token`; scopes requested are `user:email public_repo` (because repo is public and `private: false`). Moderators are matched against the GitHub account email (`user:email` primary email is fetched if `user.email` is null). Local callback uses port 3000; for the pilot on port 3001, either run on 3000 or register a second callback URL. `studio.auth.sessionSecret` can also be supplied as `NUXT_STUDIO_AUTH_SESSION_SECRET` and **must be at least 32 characters** (otherwise Studio session sealing throws `Password string too short` and `/__nuxt_studio/*` returns 500). Without it Studio derives an MD5 secret from credentials.
+
+Pilot readiness checks already verified against a production build with placeholder OAuth creds:
+- `/studio` → `/__nuxt_studio/auth/github` → GitHub authorize URL with `redirect_uri=http://localhost:3000/__nuxt_studio/auth/github` and `scope=user:email public_repo`.
+- `NUXT_PUBLIC_STUDIO_REPOSITORY_BRANCH=spike/nuxt-studio` is applied at runtime (confirmed in built page payload), so pilot publishes stay off `main`.
+- With a ≥32-char session secret, unauthenticated `/__nuxt_studio/meta` returns 404 as expected.
+- Blocked on: creating the real GitHub OAuth App and supplying client ID/secret (interactive GitHub UI step).
+
 ## Not yet tested / open risks
 
 - Production GitHub OAuth login + publish/commit flow against real repo; Studio production auth env vars.
