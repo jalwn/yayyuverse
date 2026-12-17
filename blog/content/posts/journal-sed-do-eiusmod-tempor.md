@@ -1,7 +1,7 @@
 ---
 title: "Sed do eiusmod tempor"
 kind: "Journal"
-excerpt: "Ut enim ad minima veniam, quis nostrum exercitationem ullam."
+description: "Ut enim ad minima veniam, quis nostrum exercitationem ullam."
 featured: false
 showInHomeJournal: true
 publishedDate: "2026-10-20T09:00:00Z"

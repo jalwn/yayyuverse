@@ -1,7 +1,7 @@
 ---
 title: Consectetur adipiscing elit
 description: Consectetur adipiscing elit, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-excerpt: ''
+description: ''
 featured: false
 kind: Essay
 publishedDate: '2026-11-28T09:00:00Z'

@@ -7,7 +7,6 @@ export default defineContentConfig({
       source: 'posts/*.md',
       schema: z.object({
         kind: z.enum(['Essay', 'Journal']).default('Essay'),
-        excerpt: z.string().default(''),
         featured: z.boolean().default(false),
         showInHomeJournal: z.boolean().default(false),
         publishedDate: z.string(),

@@ -1,7 +1,7 @@
 ---
 title: "Quis nostrud exercitation"
 kind: "Essay"
-excerpt: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."
+description: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."
 featured: false
 showInHomeJournal: false
 publishedDate: "2026-10-12T09:00:00Z"

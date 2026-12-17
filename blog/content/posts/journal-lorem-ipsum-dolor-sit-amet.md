@@ -1,7 +1,7 @@
 ---
 title: "Lorem ipsum dolor sit amet"
 kind: "Journal"
-excerpt: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium."
+description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium."
 featured: true
 showInHomeJournal: false
 publishedDate: "2026-11-20T09:00:00Z"

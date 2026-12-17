@@ -1,7 +1,7 @@
 ---
 title: "Sed do eiusmod tempor"
 kind: "Essay"
-excerpt: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore."
+description: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore."
 featured: false
 showInHomeJournal: false
 publishedDate: "2026-11-15T09:00:00Z"

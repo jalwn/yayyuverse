@@ -1,7 +1,7 @@
 ---
 title: "Ut labore et dolore magna"
 kind: "Essay"
-excerpt: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt."
+description: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt."
 featured: false
 showInHomeJournal: false
 publishedDate: "2026-10-30T09:00:00Z"

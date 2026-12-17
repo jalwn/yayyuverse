@@ -1,7 +1,7 @@
 ---
 title: "Lorem ipsum dolor sit amet"
 kind: "Essay"
-excerpt: "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+description: "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
 featured: true
 showInHomeJournal: false
 publishedDate: "2026-12-08T09:00:00Z"

@@ -21,7 +21,7 @@ Dependencies: `@nuxt/content@3.17.0`, `nuxt-studio@1.8.2`, `better-sqlite3@13.2.
 
 - Branch `spike/nuxt-studio` from `main` (`593ee29`).
 - Added `blog/content.config.ts` collections:
-  - `posts` page (`posts/*.md`): `kind` Essay/Journal, `excerpt`, `featured`, `showInHomeJournal`, `publishedDate` string, `tags` string[], optional `cover`
+  - `posts` page (`posts/*.md`): `kind` Essay/Journal, standard `description` (the blog's excerpt), `featured`, `showInHomeJournal`, `publishedDate` string, `tags` string[], optional `cover`
   - `site` data (`site.yml`): siteTitle, tagline, homeIntro, footerNote
   - `about` page (`about.md`): tagline, focus, location, optional portrait
 - Seed content in `blog/content/`: `site.yml` (real), `about.md` (real Malé / Rayaa & Rayyan copy), 8 lorem posts (5 essays + 3 journals) generated from local Orchard GraphQL payload; added a `::callout` test block in `lorem-ipsum-dolor-sit-amet.md`.
@@ -47,6 +47,10 @@ Cause: Nuxt generates a global-components plugin importing lazy `Prose*` compone
 2. `runtimeConfig.public.mdc.components.prose = false`, so `ContentRenderer` renders native HTML tags instead of mapping to `Prose*` components.
 
 Consequences: headings/anchors/paragraphs/blockquotes styled normally; `ProseA` is not used, so Markdown links are native `<a>` (internal links do a full page navigation rather than client-side NuxtLink routing). Revisit/fix before production (e.g., custom `ProseA`/local prose components or upstream fix).
+
+## Content field gotcha: do not name a field `excerpt`
+
+Nuxt Content's Markdown parser reserves `excerpt` (auto-generated from content) and also auto-fills standard `description` from the first paragraph unless frontmatter sets it. Our original custom `excerpt` frontmatter was overwritten/emptied, and Studio showed **Conflict Detected** because the website document did not match the raw GitHub file. Fixed by using standard `description` frontmatter for the blog's excerpt/summary (UI type still exposes `excerpt` mapped from `doc.description`). Avoid custom fields named `excerpt`.
 
 ## Verification results
 

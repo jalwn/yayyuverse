@@ -63,7 +63,7 @@ export function mapContentToPost(doc: Record<string, any>): PostDetail {
     path,
     kind,
     showInHomeJournal: Boolean(doc.showInHomeJournal),
-    excerpt: String(doc.excerpt ?? doc.description ?? ''),
+    excerpt: String(doc.description ?? ''),
     featured: Boolean(doc.featured),
     publishedDate: String(doc.publishedDate ?? ''),
     cover: typeof doc.cover === 'string' && doc.cover
