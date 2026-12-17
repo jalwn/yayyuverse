@@ -118,6 +118,13 @@ Pilot readiness checks already verified against a production build with placehol
 - **Nuxt Studio external media workaround:** known upstream bug [#597](https://github.com/nuxt-content/nuxt-studio/issues/597) in 1.8.0/1.8.2 makes external media list items lose the public URL → IPX thumbnails fail (`IPX_FORBIDDEN_DOMAIN`) and inserted media paths are relative. Added `blog/app/plugins/studio-media-public-url.client.ts` wrapping `window.useStudioHost().media.list` so each item's `path` is `join(publicUrl, prefix, fsPath)`. Verified thumbnail request now uses the full `https://media.yayyu.com/studio/...` URL.
 - R2 end-to-end check (dev Studio): uploaded `studio-test.png` via Studio Media tab; confirmed object `studio/studio-test.png` in R2 via S3 LIST; local `public/` untouched; fetched `https://media.yayyu.com/studio/studio-test.png` → `200 image/png` through Cloudflare custom domain; deleted test object (bucket empty).
 
+## Build warnings handling
+
+- `css.devSourcemap` deprecation: Nuxt 4.7.1 still injects the old Vite 8 option; `vite:extendConfig` hook in `nuxt.config.ts` moves it to `dev.sourcemap.css`. Warning removed from dev/build.
+- Chunk-size warning: raised `vite.build.chunkSizeWarningLimit` to `1000` because the only oversized chunk is the lazy Comark/Shiki preview renderer (~618 kB); Studio editor assets are separately lazy-loaded under `_studio-app/1.8.2/`.
+- Nuxt Content's `NuxtHub dedected but the database is not enabled` warning is left intentionally: `@nuxt/content` selects its NuxtHub preset whenever `@nuxthub/core` is installed, even though we only use `hub.blob`; Nuxt Content continues with its local SQLite database and NuxtHub DB is not needed.
+- Nuxt Studio production-auth warning appears in builds without build-time auth config; runtime env vars still work. Set `$production: { studio: false }` only for builds where Studio should be disabled.
+
 ## Not yet tested / open risks
 
 - Creating/deleting/renaming documents and media deletion through Studio (production publish of an edit passed).

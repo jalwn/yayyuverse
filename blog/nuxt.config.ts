@@ -23,6 +23,24 @@ export default defineNuxtConfig({
           component.global = false
       }
     },
+    'vite:extendConfig'(config) {
+      const mutableConfig = config as {
+        css?: { devSourcemap?: boolean }
+        dev?: { sourcemap?: boolean | { css?: boolean } }
+      }
+      const cssDevSourcemap = mutableConfig.css?.devSourcemap
+      if (cssDevSourcemap === undefined)
+        return
+      delete mutableConfig.css!.devSourcemap
+      const currentSourcemap = mutableConfig.dev?.sourcemap
+      mutableConfig.dev = {
+        ...mutableConfig.dev,
+        sourcemap: {
+          ...(typeof currentSourcemap === 'object' ? currentSourcemap : {}),
+          css: cssDevSourcemap,
+        },
+      }
+    },
   },
   hub: {
     blob: true,
@@ -42,6 +60,9 @@ export default defineNuxtConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      chunkSizeWarningLimit: 1000,
+    },
   },
   runtimeConfig: {
     public: {
