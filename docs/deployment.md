@@ -80,7 +80,8 @@ Never run `docker compose -f docker-compose.production.yml down -v` in productio
 1. `git pull --ff-only origin main`
 2. `docker compose -f docker-compose.production.yml build`
 3. `docker compose -f docker-compose.production.yml up -d --remove-orphans`
-4. `docker image prune -f`
+4. `docker compose -f docker-compose.production.yml up -d --force-recreate --no-deps caddy` (recreates Caddy so the single-file Caddyfile bind mount picks up changes)
+5. `docker image prune -f`
 
 > `/opt/yayyuverse` tracks `origin/main`; ignored server files (`.env`, legacy `cms/appsettings.Production.json`, `.env.pre-studio.bak`) are preserved across pulls.
 

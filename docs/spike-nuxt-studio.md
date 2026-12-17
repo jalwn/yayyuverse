@@ -1,6 +1,17 @@
 # Spike: Nuxt Content + Nuxt Studio
 
-Status: **spike + production OAuth/publish pilot passed on branch `spike/nuxt-studio`** (pushed to origin). Live `main` / Orchard site untouched.
+Status: **complete — cut over to `main` and deployed to production** (2026-12-17). Former Orchard Core/Postgres containers are removed; legacy source/volumes retained for rollback.
+
+## Production cutover (completed 2026-12-17)
+
+- Merged `spike/nuxt-studio` to `main` (`ebad1bb`); GitHub Actions deployed successfully.
+- Production Compose now runs only `blog` + `caddy`; Orchard/Postgres removed from active compose. Legacy volumes (`pgdata`, `cms_app_data`, `cms_media`, `cms_keys`) and pre-cutover backup/env remain for rollback.
+- Cloudflare DNS active nameservers `elinore.ns.cloudflare.com` / `george.ns.cloudflare.com`; `@`/`www`/`admin` A records DNS-only; MX/SPF preserved.
+- `admin.yayyu.com` 301 → `https://yayyu.com/_studio`; `www` → `https://yayyu.com`.
+- Production Studio login verified at `https://yayyu.com/_studio`; R2 media upload verified (`studio/studio-test.png`, thumbnail request uses full `https://media.yayyu.com/studio/...` URL), then test object deleted.
+- Production publish verified: Studio commit `490b18d` on `main` (author `jalwn`, co-authored Nuxt Studio); content edit reverted in `71482da`; live post has no test token/callout.
+- New `deploy/backup.sh` tested: backs up Caddy volumes + server `.env` (14-day retention); content in Git, media in R2.
+- `deploy/deploy.sh` force-recreates Caddy after deploy so single-file bind mount picks up Caddyfile changes.
 
 ## Goal
 
